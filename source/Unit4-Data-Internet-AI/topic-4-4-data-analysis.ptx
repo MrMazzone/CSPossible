@@ -7,17 +7,32 @@
   <idx>data-analysis</idx>
   <introduction>
     <p>Quick Links:
-      <xref text="global" ref="learning-from-data, learning-from-metadata,
-      algorithms-for-data-analysis, LOs-4-4, vocab-4-4"/>
+      <xref text="global" ref="dashboards, spreadsheets, metadata, pandas, LOs-4-4, vocab-4-4"/>
     </p>
     <p>
-      In this topic, we analyze how people learn from data and metadata,
-      and how programmers design algorithms and code for data analysis.
+      We live in a world of data! Every day, the Internet and our phones collect and share information
+      about us and the world around us. <term>Data scientists</term> and <term>data analysts</term>
+      use software to analyze this data to find patterns, answer questions, and help us to make informed decisions.
+      Watch the <url href="https://www.youtube.com/watch?v=22N_fDIAcB4">video</url> below to meet data scientists
+      and learn about their work.  In this topic, you will learn how to do data analysis using spreadsheets and Python coding using 
+      data about the world. 
     </p>
+
+    <video youtube="22N_fDIAcB4" label="video-data-science" /> 
+     
+   
+
   </introduction>
 
-  <subsection xml:id="learning-from-data">
-    <title>What People Can Learn from Data</title>
+  <subsection xml:id="dashboards">
+    <title>Data Dashboards and Data Cleaning </title>
+
+    <p>Do you use the Spotify app for listening to music? If so, you might enjoy looking at their annual
+      Spotify Wrapped <term>data dashboard</term>, which shows the top artists and songs of the year as well as the top artists and songs
+      that you listened to during the year. 
+    </p>
+
+    <image source="_static/Unit4images/spotify.jpg" alt="spotify wrapped screenshot" width="50%" />
 
     <note>
       <title>4.4.A.1</title>
@@ -28,17 +43,63 @@
         the user engaged with the app.
       </p>
     </note>
+             <idx><h>POGIL group activity</h><h>data dashboard</h></idx>
 
+     <activity label="data-dashboard">
+      <title>Data Dashboard Activity</title>
+      <statement>
+        <p>In groups or individually, explore the data dashboard at <url href="https://ourworldindata.org/population-growth#explore-data-on-population-growth">
+          https://ourworldindata.org/population-growth#explore-data-on-population-growth</url> and answer the following questions:
+          </p>
+          <ol>
+            <li>What information does the dashboard provide? What types of data are being displayed?</li>
+            <li>Click on the Table, Map, Line, and Bar tabs to see different data visualizations. 
+              Which visualization is easiest to understand at a glance? Which visualization 
+              presents the most historical data throughout the years?
+            </li>
+            <li>Which country has the highest population? Which country has the lowest population? 
+              Which visualization did you use to find this information?
+            </li>
+            <li>How has the population changed since 1950? Has the country with the highest population changed?
+              Which visualization did you use to find this information?
+            </li>
+            <li>Who might find this dashboard useful? What decisions could someone make using this information?</li>
+            <li>What one thing you learned or found interesting in this dashboard?</li>
+          </ol>
+      </statement>
+      <response/> 
+      </activity>
+
+      <p>Data scientists analyze vast amounts of <term>raw data</term> to uncover <term>information</term>,
+        insights and pattern learned from the data. This information leads to knowledge and wisdom as in the pyramid
+      below and can then be used to make informed decisions.</p>
+
+    <image source="_static/Unit4images/data-info-pyramid.jpg" alt="data-info-knowledge-pyramid" width="70%" />
+      
     <note>
       <title>4.4.A.2</title>
       <p>
-        Data are raw values or observations. Information is what people learn from data after
+        <term>Data</term> are raw values or observations. 
+        <term>Information</term> is what people learn from data after
         analyzing it to identify patterns or meaning. One common process is to collect or select
         data, clean it if needed, then transform, filter, aggregate, and visualize it to answer
         questions and reveal patterns.
       </p>
     </note>
 
+    <idx><h>data</h><h>cleaning</h></idx>
+
+    <p>Real-world data is often messy and incomplete. For example, people may enter the date on
+      an input form as "3/15", "03-15", "March 15th", or "15 March" like in the image below.
+      Data scientists often need to <term>clean</term> the data by making it more uniform. AI tools
+    can know help to automate the data cleaning process by looking for inconsistencies and standardizing the data.
+    App designers can also help to reduce data cleaning by using dropdown menus or calendar controls to 
+    enter the data in a standard format. 
+    </p>
+
+    <image source="_static/Unit4images/data_cleaning.png" alt="data cleaning" width="70%" />
+    
+    
     <note>
       <title>4.4.A.3</title>
       <p>
@@ -49,19 +110,125 @@
       </p>
     </note>
 
-    <note>
+     <note>
       <title>4.4.A.4</title>
       <p>
-        Cleaning data is the process of making data more consistent and usable without changing its
+        <term>Data cleaning</term> is the process of making data more consistent and usable without changing its
         meaning, such as standardizing equivalent entries like "1/5," "01-05," and "Jan 5" to a
         single agreed-upon date format.
       </p>
     </note>
 
+  <activity label="data-cleaning-row">
+    <title>Data Cleaning</title>
+      <statement><p>
+        Fill in the blanks in the 3rd row below by duplicating and cleaning the data in the 2nd row to 
+        standardize its state names and date formats. 
+        Use the two-letter state abbreviations and the date format "MM/DD/YYYY". 
+         </p>
+     <table>
+      <title>Data Cleaning</title>
+          <tabular>
+             <row header="yes">
+                <cell bottom="minor">Current Date</cell>
+                <cell bottom="minor">Name</cell>
+                <cell bottom="minor">State</cell>
+            </row> 
+            <row>
+                <cell>09/08/2026</cell>
+                <cell>Ali Mills</cell>
+                <cell>CT</cell>
+            </row> 
+            <row>
+                <cell>Jan. 6th, 2027</cell>
+                <cell>Riley Doe</cell>
+                <cell>New York</cell>
+            </row>
+            <row>
+                <cell> <fillin answer="01/06/2027" mode="string" /></cell>
+                <cell>Riley Doe</cell>
+                <cell><fillin answer="NY" mode="string" /></cell>
+            </row>
+            </tabular>
+            </table>
+      </statement>
+        <evaluation>
+        <evaluate>
+          <test>
+            <strcmp use-answer="yes" />
+            <feedback>Correct! </feedback>
+          </test>
+          <test>
+            <feedback>Look at the data for the date and the state in the 2nd row and 
+              type in their cleaned versions in the 3rd row with the format 
+              "MM/DD/YYYY" for the date and the two-letter state abbreviations like NY for the state.  </feedback>
+          </test>
+        </evaluate>
+          <evaluate>
+          <test>
+            <strcmp use-answer="yes" />
+            <feedback>Correct! </feedback>
+          </test>
+          <test>
+            <feedback>Look at the data for the date and the state in the 2nd row and 
+              type in their cleaned versions in the 3rd row with the format 
+              "MM/DD/YYYY" for the date and the two-letter state abbreviations like NY for the state.  </feedback>
+          </test>
+        </evaluate>
+        </evaluation>
+        </activity>
+
+    <idx><h>POGIL group activity</h><h>data cleaning</h></idx>
+    <idx><h>AI use</h><h>data cleaning</h></idx>
+
+    <activity label="data-cleaning-activity">
+      <title>AI Data Cleaning Activity</title>
+      <statement>
+        <p>AI tools can help us to clean and organize data. In groups or individually, copy this  
+        <url href="https://docs.google.com/spreadsheets/d/1kpWP9djINtOhA0s4wW6YOuNPyS-SYYL0/copy">
+          messy customer data spreadsheet</url> and open it in Google Sheets, a spreadsheet application. 
+          Clean the data in the spreadsheet by following the directions below.
+          </p>
+          <ol>
+            <li>What are some problems or inconsistencies that you see in this data?
+               Write them below. </li>
+               <li>Do Ctrl-a to select all the data in the spreadsheet and paste it into an AI Tool like
+                Gemini or ChatGPT. Ask the AI tool to clean the data. 
+                Did it do a good job? 
+               </li>
+            <li>Google Sheets is also incorporating AI help to clean data. From the Data menu in Google Sheets, select Data Cleanup/Cleanup Suggestions. 
+              Look through the suggestions. This tool will remove
+              duplicate rows and remove extra spaces. Click on Remove and Trim All to apply the changes.
+            </li>
+            <li>Note that the date column has inconsistent date formats. Click on the
+              column header B to select the entire column. From the Format menu, select 
+              Number/Date. This will standardize the date format for all rows in this column.
+            </li>
+            <li>Note that the Country column has inconsistent county names. From the Edit menu, 
+              select Find and Replace. In the Find field, type in "United States" and in the Replace field, type in "USA". 
+              Click on Replace All. Also replace US with USA.
+              Repeat this process for "United Kingdom" and replace it with "UK".
+            </li>
+            <li>Click on Share to change the sharing to anyone can view and copy the link and paste it below. 
+           </li>
+           <li>What are the advantages of using AI tools and Google Sheets tools to clean the data?</li>
+          </ol>
+      </statement>
+      <response/> 
+      </activity>
+
+      </subsection>
+
+      <subsection xml:id="spreadsheets">
+        <title>Using Spreadsheets for Data Analysis</title>
+        <idx><h>data</h><h>spreadsheet</h></idx>
+        <idx><h>data</h><h>filtering</h></idx>
+        <idx><h>data</h><h>aggregating</h></idx>
+        <idx><h>data</h><h>visualization</h></idx>
     <note>
       <title>4.4.A.5</title>
       <p>
-        Filtering data keeps only the items that meet a condition so patterns are easier to see,
+        <term>Filtering</term> data keeps only the items that meet a condition so patterns are easier to see,
         such as filtering for trips under ten miles or survey responses that selected "strongly agree".
       </p>
     </note>
@@ -69,7 +236,7 @@
     <note>
       <title>4.4.A.6</title>
       <p>
-        Aggregating data combines many values into a summary, such as counting how many items meet
+        <term>Aggregating</term> data combines many values into a summary, such as counting how many items meet
         a condition or computing a total or average. Comparing data values can identify key results,
         such as finding the maximum or minimum value or determining which category occurs most often.
       </p>
@@ -78,7 +245,7 @@
     <note>
       <title>4.4.A.7</title>
       <p>
-        Visualizations, such as tables, charts, and graphs, communicate insights by making trends
+        <term>Visualizations</term> are graphical representations of data that help people understand and interpret information more easily. Visualizations, such as tables, charts, and graphs, communicate insights by making trends
         and comparisons easier to notice than raw data alone. Different visual formats highlight
         different patterns.
       </p>
@@ -102,13 +269,13 @@
     </note>
   </subsection>
 
-  <subsection xml:id="learning-from-metadata">
-    <title>What People Can Learn from Metadata</title>
+  <subsection xml:id="metadata">
+    <title>Metadata</title>
 
     <note>
       <title>4.4.B.1</title>
       <p>
-        Metadata are data about data. They describe properties of a digital item, such as when it
+        <term>Metadata</term> are data about data. They describe properties of a digital item, such as when it
         was created, who created it, where it came from, its type or format, its size, or what
         device or app produced it.
       </p>
@@ -158,7 +325,7 @@
     </note>
   </subsection>
 
-  <subsection xml:id="algorithms-for-data-analysis">
+  <subsection xml:id="pandas">
     <title>Algorithms and Code for Data Analysis</title>
 
     <note>
@@ -198,7 +365,14 @@
       </p>
     </note>
   </subsection>
+  <subsection xml:id="data-project">
+    <title>Data Project</title>
+    <p>Some other data sources https://www.nba.com/stats/players/traditional, https://steamdb.com/en/games,
+      https://www.imdb.com/chart/top/, https://www.billboard.com/charts/artist-100/
 
+      NBA Data Scientist video but it is 8 mins long (maybe cut it?): https://www.youtube.com/watch?v=MpLHMKTolVw
+    </p>
+  </subsection>
   <subsection xml:id="LOs-4-4">
     <title>Learning Objectives Review</title>
 
