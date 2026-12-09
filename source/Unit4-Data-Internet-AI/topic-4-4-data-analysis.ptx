@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <section xml:id="topic-4-4-data-analysis">
-  <time minutes="90" />
+  <time minutes="180" />
   <title>Data Analysis</title>
 
   <idx>data-analysis</idx>
   <introduction>
     <p>Quick Links:
-      <xref text="global" ref="dashboards, spreadsheets, metadata, pandas, LOs-4-4, vocab-4-4"/>
+      <xref text="global" ref="dashboards, spreadsheets, metadata, pandas, data-project, LOs-4-4, vocab-4-4"/>
     </p>
     <p>
       We live in a world of data! Every day, the Internet and our phones collect and share information
       about us and the world around us. <term>Data scientists</term> and <term>data analysts</term>
-      use software to analyze this data to find patterns, answer questions, and help us to make informed decisions.
+      use software to analyze data to find patterns, answer questions, and help us to make informed decisions.
       Watch the <url href="https://www.youtube.com/watch?v=22N_fDIAcB4">video</url> below to meet data scientists
       and learn about their work.  In this topic, you will learn how to do data analysis using spreadsheets and Python coding using 
       data about the world. 
@@ -225,6 +225,58 @@
         <idx><h>data</h><h>filtering</h></idx>
         <idx><h>data</h><h>aggregating</h></idx>
         <idx><h>data</h><h>visualization</h></idx>
+
+      <p>A <term>spreadsheet</term> is a document with the data arranged in cells in rows and columns forming 
+        a table. Spreadsheet software can be used to organize, filter, clean, analyze, and visualize data. 
+      Spreadsheets can also be used to calculate new values using formulas and to create charts and graphs to 
+      help people understand the data more easily. We will be using Google Sheets in Google Drive as our 
+      spreadsheet software in the activities below.</p>
+
+      <p>Each box in the spreadsheet is called a <term>cell</term> that is identified by its column letter and 
+      row number.  For example, cell B10 in the spreadsheet image above refers to the box at column B and row 
+      10 and contains the population of Australia.
+    </p>
+
+      <image source="_static/Unit4images/spreadsheet.png" alt="spreadsheet" width="70%" />
+      
+      <note>
+      <title>4.4.A.8</title>
+      <p>
+        Tools like <term>spreadsheets</term> can efficiently organize data, apply filters, sort records, and
+        compute summaries, making it easier to explore patterns quickly.
+      </p>
+    </note>
+
+    <activity label="spreadsheet-value">
+    <statement>
+      <p>
+        In the spreadsheet image below, what is the value in cell A13?
+      </p>
+      <fillin answer="Bahamas" mode="string" />
+      <image source="_static/Unit4images/spreadsheet.png" alt="spreadsheet" width="50%" />
+    </statement>
+     <evaluation>
+        <evaluate>
+          <test>
+            <strcmp use-answer="yes" />
+            <feedback>
+              Correct! 
+            </feedback>
+          </test>
+
+          <test>
+            <!-- else -->
+            <feedback>
+            <p>Try again. Make sure you capitalize the first letter of the country name in cell A13 (not B10).</p>
+            </feedback>
+          </test>
+        </evaluate>
+      </evaluation>
+  </activity>
+
+   <p>You can <term>sort</term> columns in a spreadsheet to order the data alpabetically or numerically. You can also <term>filter</term> columns to show only the rows that meet a certain condition.
+      </p>
+
     <note>
       <title>4.4.A.5</title>
       <p>
@@ -233,7 +285,61 @@
       </p>
     </note>
 
-    <note>
+
+
+ <activity label="spreadsheet-filtering">
+      <title>Spreadsheet Sorting and Filtering</title>
+      <statement>
+        <p>In the activities in this lesson, we will use the countries spreadsheet. You will make your own copy of the spreadsheet following the directions below, working in groups or individually.</p>
+      <ol>
+        <li>Make your own editable copy of the countries spreadsheet by clicking on this link: <url href="https://docs.google.com/spreadsheets/d/1DyImYFdqR-rc8lwKMlrc-R5gl1Zdn7Ulro1KD-G56pY/copy">
+          Countries Spreadsheet</url> and selecting "File/Make a copy". 
+          You will need to be logged into your Google account to make a copy.
+        </li>
+        <li><term>Sorting:</term>How is the data currently sorted in the spreadsheet? Is it sorted by country name or population?
+          To sort by population, click on the B at the top of column B to select the population column, and 
+          then from the Data menu (or the drop down menu on column A), choose "Sort Sheet by Column B (A to Z)". 
+          Which country has the lowest population? Which country has the highest population? Note that sorting makes it easy to find the minimum and maximum values in a column.
+          To undo the sort, do CTRL-Z or select Edit/Undo.
+        </li>  
+        <li>Use sorting (Z to A) to determine which country has the highest life expectancy and type in the 
+          country below. Do Ctrl-Z to undo the sort.</li>
+        <li><p><term>Filtering:</term> You can also filter data to show only the data you need. 
+          Click on the H of column H, and then 
+          click on Data/Create a Filter or the filter funnel icon to turn on 
+          filtering. Click on the filter icon created in cell H1 and click on Clear to uncheck all values,
+          then scroll down to click on the ages that are at least 85 or 86, like in the image below. Click on OK to see the 
+          filtered data. Which two countries are included in the filtered data? Undo the filter with Ctrl-Z or 
+          turn off filtering by clicking on the filter funnel icon or from the Data menu to go back to seeing all the data.
+         </p>
+          <image source="_static/Unit4images/spreadsheet-filter.png" alt="spreadsheet filter" width="50%" />
+            </li>
+            <li><p>We can also filter by condition which is like setting up an if statement. Click on the funnel 
+              icon in cell H1 and open the "Filter by Condition" option. Choose "Greater than" and enter 84 to 
+              filter for average life expectancy ages 84 and above like in the image below. How many countries are included in the 
+              filtered data?</p>
+             <image source="_static/Unit4images/spreadsheet-filter-condition.png" alt="spreadsheet filter by condition" width="50%" />
+            </li>
+            <li>Use sorting or filtering to answer a question about another column in the spreadsheet. Type in 
+              your question, how you sorted or filtered the data to answer the question, and what your answer 
+              was below (as well as your answers to the previous questions).
+            </li>
+          </ol>
+      </statement>
+      <response/> 
+      </activity>
+
+  <p>We can combine and create new values in a spreadsheet by using <term>formulas</term> and <term>functions</term> 
+    built into the spreadsheet software. Typing in an equal sign, <c>=</c>, in a cell signals the start of a 
+    formula like <c>=B2 + B3</c> or a function call like <c>=SUM(B2,B3)</c>. 
+    This is called <term>aggregating data</term> which means to combine data values.
+    Aggregating functions like <c>SUM</c> take a list of cells or a range of cells such as B2:B4 which is equivalent to 
+    the list <c>B2, B3, B4</c>. There are many built-in functions in standard spreadsheet software, but the most commonly used 
+    ones are <c>SUM, AVERAGE, COUNT, MAX</c>, and <c>MIN</c>.  For more information, see the <url href="https://www.learnfree.org/episode/google-sheets/?id=15448">
+    function tutorial</url> and a <url href="https://www.learnfree.org/episode/google-sheets/?id=15445">formula tutorial</url> for Google Sheets.
+  </p>
+
+      <note>
       <title>4.4.A.6</title>
       <p>
         <term>Aggregating</term> data combines many values into a summary, such as counting how many items meet
@@ -242,20 +348,48 @@
       </p>
     </note>
 
+   <activity label="spreadsheet-formula">
+      <title>Spreadsheet Formulas</title>
+      <statement>
+        <p>Let’s use a formula to calculate the sum of all the populations in our countries spreadsheet to 
+          calculate the total population of the world (excluding territories). Column B contains the 
+          population of each country.</p>
+      <ol>
+        <li>Use the same copy of the countries spreadsheet from the previous activity, or make another copy of 
+          the countries spreadsheet by clicking on this link: <url href="https://docs.google.com/spreadsheets/d/1DyImYFdqR-rc8lwKMlrc-R5gl1Zdn7Ulro1KD-G56pY/copy">
+          Countries Spreadsheet</url> and selecting "File/Make a copy". 
+          You will need to be logged into your Google account to make a copy.
+        </li>
+        <li>
+         <p>Scroll down to the empty cell <c>B197</c> (column B, row 197). Type in the formula: <c>=SUM(B2:B196)
+          </c> like below. Google Sheets will probably guess what you are trying to type in and provide a 
+          suggestion that you can click on or tab to accept. 
+          Another way to create the formula is to select the range of cells you want to sum and then type the  
+          function. When you hit enter, it will compute the sum for column B rows 2-196, the population of the 
+          world which is around 8 billion people.</p>
+          <image source="_static/Unit4images/spreadsheet-sum.png" alt="spreadsheet sum formula" width="50%" />
+            </li>
+            <li>Create a similar formula to calculate the average life expectancy for the world. The life 
+              expectancies are in column H and your formula should use the function <c>=AVERAGE</c> for 
+              the range <c>H2</c> to <c>H196</c>. 
+              What was the formula that you used and what was the average life expectancy?
+            </li>
+            <li>Create another formula for a different column to answer a question you have about the data. Type in your question, the formula you used to answer the question, and the answer below.</li>
+            <li>Click on Share and select anyone can view, copy the link to your spreadsheet, and paste it below.</li>
+          </ol>
+      </statement>
+      <response/> 
+      </activity>
+
+     
+
+
     <note>
       <title>4.4.A.7</title>
       <p>
         <term>Visualizations</term> are graphical representations of data that help people understand and interpret information more easily. Visualizations, such as tables, charts, and graphs, communicate insights by making trends
         and comparisons easier to notice than raw data alone. Different visual formats highlight
         different patterns.
-      </p>
-    </note>
-
-    <note>
-      <title>4.4.A.8</title>
-      <p>
-        Tools like spreadsheets can efficiently organize data, apply filters, sort records, and
-        compute summaries, making it easier to explore patterns quickly.
       </p>
     </note>
 
