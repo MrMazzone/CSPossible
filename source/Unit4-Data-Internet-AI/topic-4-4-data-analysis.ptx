@@ -5,9 +5,12 @@
   <title>Data Analysis</title>
 
   <idx>data-analysis</idx>
+  <idx>data science</idx>
+
   <introduction>
     <p>Quick Links:
-      <xref text="global" ref="dashboards, spreadsheets, metadata, pandas, data-project, LOs-4-4, vocab-4-4"/>
+      <xref text="global" ref="dashboards, spreadsheets, visualizations, 
+      metadata, pandas, data-project, LOs-4-4, vocab-4-4"/>
     </p>
     <p>
       We live in a world of data! Every day, the Internet and our phones collect and share information
@@ -74,7 +77,7 @@
         insights and pattern learned from the data. This information leads to knowledge and wisdom as in the pyramid
       below and can then be used to make informed decisions.</p>
 
-    <image source="_static/Unit4images/data-info-pyramid.jpg" alt="data-info-knowledge-pyramid" width="70%" />
+    <image source="_static/Unit4images/data-info-pyramid.jpg" alt="data-info-knowledge-pyramid" width="60%" />
       
     <note>
       <title>4.4.A.2</title>
@@ -97,7 +100,7 @@
     enter the data in a standard format. 
     </p>
 
-    <image source="_static/Unit4images/data_cleaning.png" alt="data cleaning" width="70%" />
+    <image source="_static/Unit4images/data_cleaning.png" alt="data cleaning" width="60%" />
     
     
     <note>
@@ -253,7 +256,7 @@
         In the spreadsheet image below, what is the value in cell A13?
       </p>
       <fillin answer="Bahamas" mode="string" />
-      <image source="_static/Unit4images/spreadsheet.png" alt="spreadsheet" width="50%" />
+      <image source="_static/Unit4images/spreadsheet.png" alt="spreadsheet" width="60%" />
     </statement>
      <evaluation>
         <evaluate>
@@ -274,7 +277,11 @@
       </evaluation>
   </activity>
 
-   <p>You can <term>sort</term> columns in a spreadsheet to order the data alpabetically or numerically. You can also <term>filter</term> columns to show only the rows that meet a certain condition.
+   <p>You can <term>sort</term> columns in a spreadsheet to order the data alpabetically or numerically. You 
+    can also <term>filter</term> columns to show only the rows that meet a certain condition. The following 
+    activity will lead you through the process of sorting and filtering data in a spreadsheet. More 
+    information on sorting and filtering can be found in this <url href="https://www.learnfree.org/episode/
+    google-sheets/?id=15449">tutorial</url>.
       </p>
 
     <note>
@@ -312,13 +319,13 @@
           filtered data. Which two countries are included in the filtered data? Undo the filter with Ctrl-Z or 
           turn off filtering by clicking on the filter funnel icon or from the Data menu to go back to seeing all the data.
          </p>
-          <image source="_static/Unit4images/spreadsheet-filter.png" alt="spreadsheet filter" width="50%" />
+          <image source="_static/Unit4images/spreadsheet-filter.png" alt="spreadsheet filter" width="40%" />
             </li>
             <li><p>We can also filter by condition which is like setting up an if statement. Click on the funnel 
               icon in cell H1 and open the "Filter by Condition" option. Choose "Greater than" and enter 84 to 
               filter for average life expectancy ages 84 and above like in the image below. How many countries are included in the 
               filtered data?</p>
-             <image source="_static/Unit4images/spreadsheet-filter-condition.png" alt="spreadsheet filter by condition" width="50%" />
+             <image source="_static/Unit4images/spreadsheet-filter-condition.png" alt="spreadsheet filter by condition" width="40%" />
             </li>
             <li>Use sorting or filtering to answer a question about another column in the spreadsheet. Type in 
               your question, how you sorted or filtered the data to answer the question, and what your answer 
@@ -367,7 +374,7 @@
           Another way to create the formula is to select the range of cells you want to sum and then type the  
           function. When you hit enter, it will compute the sum for column B rows 2-196, the population of the 
           world which is around 8 billion people.</p>
-          <image source="_static/Unit4images/spreadsheet-sum.png" alt="spreadsheet sum formula" width="50%" />
+          <image source="_static/Unit4images/spreadsheet-sum.png" alt="spreadsheet sum formula" width="40%" />
             </li>
             <li>Create a similar formula to calculate the average life expectancy for the world. The life 
               expectancies are in column H and your formula should use the function <c>=AVERAGE</c> for 
@@ -380,20 +387,68 @@
       </statement>
       <response/> 
       </activity>
+ </subsection>
 
+ <subsection xml:id="visualizations">
+    <title>Data Visualizations</title>
      
 
-
+    <p>Data is often presented in charts or graphs like below which make the data and patterns in the data 
+      easier to understand. These are called <term>data visualizations</term> or <term>data viz</term>,
+      and they are a lot of fun to create!
+      Different visualizations are used for different purposes. For example, bar charts are good for 
+      comparing categories, line graphs are good for showing trends over time, and pie charts are good for 
+      showing parts of a whole.  
+    </p>
+   <image source="_static/Unit4images/charts.png" alt="chart types: bar, line, pie, scatter" width="70%" />
     <note>
       <title>4.4.A.7</title>
       <p>
-        <term>Visualizations</term> are graphical representations of data that help people understand and interpret information more easily. Visualizations, such as tables, charts, and graphs, communicate insights by making trends
-        and comparisons easier to notice than raw data alone. Different visual formats highlight
-        different patterns.
+        <term>Visualizations</term> are graphical representations of data that help people understand
+        and interpret information more easily. Visualizations, such as tables, charts, and graphs,
+        communicate insights by making trends and comparisons easier to notice than raw data alone. 
+        Different visual formats highlight different patterns.
       </p>
     </note>
 
-    <note>
+     <activity label="interpret-visualization">
+      <title>Interpreting Visualizations</title>
+      <statement>
+        <p>In groups or individually, discuss the animated infographic visualization below and answer the following questions.
+        </p>
+        <image source="_static/Unit4images/infographic.gif" alt="visualization" width="70%" />
+        <ol>
+          <li>What is the data shown in this visualization?</li>
+          <li>What type of data is used — text, numbers, geolocation, date and time, etc.?</li>
+          <li>What conclusions can you draw from the data?</li>
+          <li>How is the data presented in the visualization that makes it easy to understand and use?</li>
+          <li>What are the drawbacks of this visualization?</li>
+        </ol>
+      </statement>
+      <response/>
+        </activity>
+
+    <p>Sometimes, data can be manipulated in visualizations to mislead the viewer. 
+      It's important to be aware of this and to critically evaluate the data and the 
+      visualizations that present it. Watch and discuss the TED-Ed 
+      <url href="https://www.youtube.com/watch?v=E91bGT9BjYk">video</url> below on how data can also be 
+      manipulated in data visualizations.</p>
+
+      <video youtube="E91bGT9BjYk" label="video-teded-misleading-graphs" />
+
+         <activity label="video-misleading-graphs">
+        <title>Misleading Graphs Video</title>
+        <statement>
+          <p>Watch the TED-Ed <url href="https://www.youtube.com/watch?v=E91bGT9BjYk">video</url> above on misleading graphs and answer the following questions:</p>
+          <ol>
+            <li>What was an example of a misleading graph that was shown in the video?</li>
+            <li>How was the data manipulated to make the graph misleading?</li>
+          </ol>
+          </statement>
+          <response/>
+        </activity>
+
+         <note>
       <title>4.4.A.9</title>
       <p>
         Programmers should choose data processes and visualizations that match user goals and avoid
@@ -401,11 +456,55 @@
         the type of data and the question being asked, and ensuring filters match what users want to compare.
       </p>
     </note>
+
+    <activity label="spreadsheet-visualization">
+     <title>Spreadsheet Visualizations</title>
+    <statement>
+      <p>Working in groups or individually, let's use the countries spreadsheet to create visualizations.</p>
+      <ol>
+        <li>Use the same copy of the countries spreadsheet from the previous activity, or make another copy of 
+          the countries spreadsheet by clicking on this link: <url href="https://docs.google.com/spreadsheets/d/1DyImYFdqR-rc8lwKMlrc-R5gl1Zdn7Ulro1KD-G56pY/copy">
+          Countries Spreadsheet</url> and selecting "File/Make a copy". 
+          You will need to be logged into your Google account to make a copy.
+        </li>
+        <li>Create a new tab in the spreadsheet by clicking on the "+" icon on the bottom of the spreadsheet. Click
+          on the arrow next to the Sheet tab name and select "Rename" and name it "Charts".</li>
+        <li><p><term>Pie Chart:</term> Click on the A in column A and then shift or ctrl click on column B to select both columns. Then,
+          from the Insert menu, select Chart. A chart will be created for you. Google Sheets tries to choose
+          a chart that would be appropriate for the data, but you can change and customize it. 
+          From the Chart Editor window that opens to the right (if not open, click on the chart and then the ... 
+          at the top right and choose Edit Chart), change the Chart Type to a Pie Chart. You can change colors
+          of the Pie slices in the Customize tab of the Chart Editor window by clicking on a slice and then choosing a color.
+          Copy the chart into your charts tab in the spreadsheet. </p>
+          <image source="_static/Unit4images/piechart.png" alt="spreadsheet pie chart" width="75%" />
+        </li>
+        <li><p><term>Geo-Chart:</term>
+        Click on columns A and B again and Insert/Chart, but this time choose the Geo-Chart (Map) option.
+      Click on the Customize tab in the Edit Chart window and choose one color and change the Min, Mid, and Max colors
+      to be light, medium, and dark shades of that color to indicate the increasing values. 
+      Copy the chart into your charts tab.</p></li>
+      <li>How do the pie chart and the geo-chart represent the countries with the largest populations without
+        using numbers? </li>
+        <li>Use Ctrl to select column A and another column in the spreadsheet and create another visualization
+          to answer a question about the data. Copy the visualization to your charts tab. 
+          What was your question and how did the visualization help you to answer it? 
+        </li>
+        <li>Click on Share, change to anyone can view, and copy the link of your spreadsheet with the charts tab 
+          and paste it below. Type in the answers to the last two questions below.
+        </li>
+      </ol>
+      </statement>
+    <response/>
+    </activity>
+
   </subsection>
 
   <subsection xml:id="metadata">
     <title>Metadata</title>
 
+    <p>Metadata is what we know about the data, for example, the source of the data, the date it was collected,
+      what columns of information are included and how they are measured.
+    </p>
     <note>
       <title>4.4.B.1</title>
       <p>
@@ -415,6 +514,21 @@
       </p>
     </note>
 
+    <activity label="spreadsheet-metadata">
+      <statement><p>The spreadsheet we have been using has a metadata tab that describes the data it contains.
+        Take a look at the <url href="https://docs.google.com/spreadsheets/d/1DyImYFdqR-rc8lwKMlrc-R5gl1Zdn7Ulro1KD-G56pY/edit?gid=251771918#gid=251771918">metadata tab</url> in the countries spreadsheet and answer the following questions:
+      </p>
+      <ol>
+        <li>What is the source of the data in the spreadsheet?</li>
+        <li>Which year is the data about?</li>
+        <li>How is the data density column measured in the spreadsheet?</li>
+        <li>What does the HDI column represent?</li>
+      </ol>
+      </statement>
+      <response/>
+    </activity>
+
+  
     <note>
       <title>4.4.B.2</title>
       <p>
@@ -431,6 +545,46 @@
         structure, such as titles, tags, categories, timestamps, or file types.
       </p>
     </note>
+    
+    <note>
+      <title>4.4.B.6</title>
+      <p>
+        Programmers use metadata to support user tasks such as sorting by most recent, filtering by
+        location, and organizing items into groups like favorites. Clear metadata and labels help
+        users find what they need quickly and reduce confusion or mistakes.
+      </p>
+    </note>
+
+    <activity label="metadata-sorting">
+
+      <statement><p>Which of the following options use metadata to organize photos?</p></statement>
+      <choices randomize="yes">
+        <choice correct="yes">
+          <statement><p>Sorting photos by the date they were taken</p></statement>
+          <feedback>
+            <p>Correct, the date taken is metadata that can be used to sort photos.</p>
+          </feedback>
+        </choice>
+        <choice correct="yes">
+          <statement><p>Filtering photos to show only those taken in a specific location</p></statement>
+          <feedback>
+            <p>Correct, the location is metadata that can be used to filter photos.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>Organizing photos into albums based on the people in them</statement>
+          <feedback>
+            <p>The people in the photos are not usually metadata.</p>
+          </feedback>
+        </choice>
+        <choice>
+          <statement>Compressing photos to reduce their file size</statement>
+          <feedback>
+            <p>No, Compressing photos does not involve metadata.</p>
+          </feedback>
+        </choice>
+      </choices>
+    </activity>
 
     <note>
       <title>4.4.B.4</title>
@@ -449,14 +603,54 @@
       </p>
     </note>
 
-    <note>
-      <title>4.4.B.6</title>
-      <p>
-        Programmers use metadata to support user tasks such as sorting by most recent, filtering by
-        location, and organizing items into groups like favorites. Clear metadata and labels help
-        users find what they need quickly and reduce confusion or mistakes.
+
+    <activity label="AP-geolocation-data-mcq">
+      <statement>
+        <p>Biologists often attach tracking collars to wild animals. For each animal, the following geolocation 
+        data is collected at frequent intervals.
       </p>
-    </note>
+      <ul>
+        <li>The time</li>
+        <li>The date</li>
+        <li>The location of the animal</li>
+      </ul>
+     <p>Which of the following questions about a particular animal could NOT be answered using only the 
+      data collected from the tracking collars?
+      </p></statement>
+      <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>Does the animal travel in groups with other tracked animals?</p>
+      </statement>
+      <feedback>
+        <p>We could answer this question by looking at the location data of the animal and comparing it to the 
+          location data of other tracked animals.</p>
+      </feedback>
+    </choice>
+      <choice><statement><p>In what geographic locations does the animal typically travel?</p></statement>
+      <feedback>
+        <p>We could answer this question by looking at the location data of the animal and 
+          identifying the most common areas it visits.</p>
+      </feedback>
+    </choice>
+    <choice><statement><p>Approximately how many miles did the animal travel in one week?</p></statement>
+      <feedback>
+        <p>We could answer this question by calculating the total distance traveled by the animal over a 
+          one-week period using its location data.</p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement><p>Do the movement patterns of the animal vary according to the weather?</p>
+    </statement>
+      <feedback>
+        <p>Correct, we would need additional data about the weather conditions during the time the animal was tracked to answer this.
+          Just the tracking collar data alone would not provide information about the weather.
+        </p>     
+      </feedback>
+    </choice>
+    </choices>
+    </activity>
+
   </subsection>
 
   <subsection xml:id="pandas">
