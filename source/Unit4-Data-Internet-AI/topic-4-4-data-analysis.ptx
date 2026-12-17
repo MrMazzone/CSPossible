@@ -654,8 +654,14 @@
   </subsection>
 
   <subsection xml:id="pandas">
-    <title>Algorithms and Code for Data Analysis</title>
+    <title>Algorithms and Python Code for Data Analysis</title>
 
+    <p>In <xref ref="topic-2-5-algorithm-development"/>, we learned about common algorithms
+      to count, sum, and average data using Python loops. In this section, we will read in data
+      from a file and analyze it using Python loops. 
+      </p>
+    
+    
     <note>
       <title>4.4.C.1</title>
       <p>
@@ -665,7 +671,104 @@
       </p>
     </note>
 
-    <note>
+    <p>Let's review the accumulator pattern which traverses a list of data using a loop and an accumulator variable. 
+      The <c>sum</c> variable below is an accumulator variable that 
+      adds up and accumulates values as the loop traverses the list. 
+    </p>
+
+    <program language="python">
+      <code>
+scores_list = [ 100, 90, 95, 85, 93 ]
+
+# Accumulator pattern to sum the values in a list
+sum = 0
+for item in scores_list:
+    sum += number
+print("The sum of the scores is:", sum)
+print("The average of the scores is:", sum / len(scores_list))
+      </code>
+    </program>  
+
+    <p>We can use this same pattern with large data files that are read into lists. 
+      Let's use the same countries data file that we used in the spreadsheet activities. 
+      Spreadsheet data is often stored in a text-file format called csv (Comma-Separated Values) like below,
+      that is easy for programs to read and process. Note that the number values need to be stored without commas
+      separating the thousands because commas are used to separate columns.  
+    </p>
+
+    <!-- Remember to format and save the file with LF, not CRLF, in VSCode -->
+    <datafile xml:id="countries" label="countries" filename="country_stats_2026.csv">
+      <pre source="_static/datafiles/country_stats_2026.csv"></pre>
+    </datafile>
+
+
+ <activity label="read_csv_sum">
+      <title>Reading a csv File to Accumulate Values</title>
+      <statement>
+        <p>Run the code below to read in the countries data file. 
+          Add code in the loop to accumulate the total population of all the countries. 
+          Then, compute the average population by dividing the total population by the number of countries. 
+        </p>
+      </statement>
+      <program interactive="activecode" language="python" add-files="countries">
+        <code>
+# Read in the file and store it in a list 
+def read_csv_file(filename):
+    with open(filename) as inFile:
+        data = inFile.read().split("\n")
+    # skip the header line at index 0 by copying index 1 to the end
+    data = data[1:]  
+    return data
+
+# Call the function to read in the file country_stats_2026.csv into a list called countries
+countries = read_csv_file("country_stats_2026.csv")
+print("Countries list: ", countries)
+
+# This function accumulates and returns the total population of all the countries in the data file
+def compute_total_population(countries):
+    # initialize accumulator total_population
+    total_population = 0
+
+    # for each row in the data file
+    for country_row in countries:
+        # split the row into values list at the commas
+        values = country_row.split(',')
+        # The country name is the 0th value
+        country = values[0]
+        # The population is at index 1 and needs to be converted to an int
+        # Check for empty population values and convert to int
+        if values[1] != "":
+          population = int(values[1])
+        else:
+          population = 0
+
+        # TODO: Add the population to the total_population accumulator in the loop
+
+    # return after the loop
+    return total_population
+
+# Call the function to compute the total population of all the countries in the data file
+total_population = compute_total_population(countries)
+# Print the total world population 
+print("Total population:", total_population)
+# TODO: Calculate and print the average population by dividing the total by len of the countries list
+
+        </code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      self.assertEqual(8030685224, total_population, "Total world population should be around 8 billion")
+      self.assertIn("total_population+=population", self.getEditorText().replace(" ", ""), "Add the population to the total using +=")        
+      self.assertIn("total_population/len(countries)", self.getEditorText().replace(" ", ""), "Compute the average population by dividing the total by len of the countries list")
+      self.assertIn("41183001", self.getOutput(), "The average population should start with 41183001")
+myTests().main()
+        </tests>
+      </program>
+  </activity>
+
+      <note>
       <title>4.4.C.2</title>
       <p>
         To analyze data with a program, programmers often begin by stating a question or goal and
@@ -674,6 +777,87 @@
         summaries, or comparing items to find a best match or extreme.
       </p>
     </note>
+  
+    <p>Data analysis is all about asking questions and finding answers in the data! What questions
+      can you ask about countries? For example, which country has the highest population? 
+      What are the top 10 countries with the highest life expectancy? These are questions that we can answer 
+      by <term>filtering</term> the data, which measns to select only the rows of data that meet a certain 
+      condition using an if statement inside the loop.
+    </p>
+
+    <program language="python">
+      <code>
+# Filtering data pattern
+for row in data:
+    if value in row meets condition:
+       process value
+        </code>
+</program>
+
+    <p>The following code finds the country with the highest population. 
+      Can you change it to filter and print out the countries with a population greater than 200 million?
+    </p>
+
+  <activity label="csv_file_filter">
+      <title>Filtering Data</title>
+      <statement>
+        <p>The following code finds the country with the highest population. 
+          Change the loop to filter and print out the countries with a population greater than 200 million.
+        </p>
+      </statement>
+      <program interactive="activecode" language="python" add-files="countries">
+        <code>
+# Read in the file and store it in a list 
+def read_csv_file(filename):
+    with open(filename) as inFile:
+        data = inFile.read().split("\n")
+    # skip the header line at index 0 by copying index 1 to the end
+    data = data[1:]  
+    return data
+
+# Call the function to read in the file country_stats_2026.csv into a list called countries
+countries = read_csv_file("country_stats_2026.csv")
+
+# This filtering function prints out the countries with a population less than 100 thousand.
+# Change it to print out the countries with a population greater than a limit value
+# Add a paramater called limit to the function
+def filter_countries_by_population(countries):
+    # for each row in the data file
+    for country_row in countries:
+        # split the row into values list at the commas
+        values = country_row.split(',')
+        # The country name is the 0th value
+        country = values[0]
+        # The population is at index 1 and needs to be converted to an int
+        # Check for empty population values and convert to int
+        if values[1] != "":
+          population = int(values[1])
+        else:
+          population = 0
+       
+        # TODO: Change the if statement to filter and print out the countries 
+        # with a population greater than 200000000 (which has 8 zeros)
+        # Then, change it to work for any given limit given as an argument to the function.
+        if population &lt; 100000:
+            print(country, population)
+
+# Call the filtering function
+# TODO: Change the function call to pass in a limit value of 200 million (8 zeros)
+filter_countries_by_population(countries)
+        </code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      self.assertIn("population&gt;", self.getEditorText().replace(" ", ""), "Change the if statement to filter using &gt;")
+      self.assertIn("filter_countries_by_population(countries,", self.getEditorText().replace(" ", ""), "Change the function to have 2 arguments: countries and a limit value")
+      self.assertIn("India", self.getOutput(), "India should be printed because it has a population greater than 200 million")
+      self.assertIn("Nigeria", self.getOutput(), "Nigeria should be printed because it has a population greater than 200 million")
+myTests().main()
+        </tests>
+      </program>
+  </activity>
 
     <note>
       <title>4.4.C.3</title>
@@ -684,6 +868,19 @@
       </p>
     </note>
 
+    <activity label="confirm_data">
+      <statement>
+        <p>After filtering the countries with a population greater than 200 million, we can confirm that the 
+          results are correct by checking the output against the original data file. 
+          Open the <url href="https://runestone.academy/ns/books/published/cspossible/external/_static/datafiles/country_stats_2026.csv">
+            countries data file</url> and check that the countries printed out by your program have a population 
+          greater than 200 million. If you find any discrepancies, check your code to make sure it is filtering correctly.
+          Which row do you find the first country with a population greater than 200 million in the data file?
+        </p>
+      </statement>
+      <response/>
+    </activity>
+
     <note>
       <title>4.4.C.4</title>
       <p>
@@ -692,7 +889,121 @@
         produce output (a summary value, a new filtered collection, or a visualization-ready result).
       </p>
     </note>
+
+    <p>The pattern of traversing a data set and applying filters or accumulators is
+      a fundamental approach in data science and also meets the AP Create requirements! 
+      In Python, you can also build visualizations using the turtle library to draw charts or
+    by using more complex libraries like matplotlib and pandas.  </p>
+    
+    <activity label="turtle-bar-chart">
+      <title>Turtle Bar Chart Visualization</title>
+      <statement>
+        <p>Run the code below to draw a bar chart using turtle graphics. 
+          Change the code starting at line 64 to filter the data at index 3 
+          for the land in km sq. for the countries with a population greater than 200 million.
+          Then, visualize this filtered land size data for the countries with a large population.  </p>
+      </statement>
+
+    <program interactive="activecode" language="python" add-files="countries">
+      <code>
+import turtle
+
+# Turtle t will draw a bar of height, label, and color
+def draw_bar(t, height, label, color):
+    t.fillcolor(color)
+    t.begin_fill()              
+    t.left(90)
+    t.forward(height)
+    t.write(label, font=("Arial", 6, "normal"))
+    t.right(90)
+    t.forward(40)
+    t.right(90)
+    t.forward(height)
+    t.left(90)
+    t.end_fill()                 
+
+# Creates a local viz_turtle to draw a scaled bar chart of the values in the data list
+def bar_chart(data, labels, color):
+    max_val = max(data)
+    target_max_height = 200
+    num_bars = min(10, len(data))
+    screen = turtle.Screen()
+    # Rescale world coordinates to fit the data 
+    screen.setworldcoordinates(-5, -5, 40 * num_bars + 5, target_max_height + 10)
+    viz_turtle = turtle.Turtle()
+    viz_turtle.speed(0)
+
+    data = data[:num_bars]  # Limit to the first num_bars values
+    i = 0
+    for value in data:
+        scaled_height = (value/max_val) * target_max_height if max_val &gt; 0 else 0
+        draw_bar(viz_turtle, scaled_height, labels[i], color)
+        i += 1
+
+# Read in the file and store it in a list 
+def read_csv_file(filename):
+    with open(filename) as inFile:
+        data = inFile.read().split("\n")
+    # skip the header line at index 0 by copying index 1 to the end
+    data = data[1:]  
+    return data
+
+# Call the function to read in the file country_stats_2026.csv into a list called countries
+countries = read_csv_file("country_stats_2026.csv")
+print("Countries list: ", countries)
+
+# This filtering function prints out the countries with a population more than 200 million.
+def filter_and_save_countries(countries):
+    filtered_countries = []
+    filtered_data = []
+    # for each row in the data file
+    for country_row in countries:
+        # split the row into values list at the commas
+        values = country_row.split(',')
+        # The country name is the 0th value
+        country = values[0]
+        # The population is at index 1 and needs to be converted to an int
+        # Check for empty population values and convert to int
+        if values[1] != "":
+          population = int(values[1])
+        else:
+          population = 0
+         
+        # TODO: save land_size at index 3  as a float
+
+        # Filter the countries with a population greater than 200 million 
+        # TODO: save the land_size value to the filtered list
+        if population &gt; 200000000:
+           filtered_countries.append(country)
+           filtered_data.append(population)  # change population to land_size
+
+    # return both the filtered countries for the labels and the filtered data lists       
+    return filtered_countries, filtered_data, 
+           
+
+# Call the filtering function after change it
+(filtered_countries, filtered_data) = filter_and_save_countries(countries)
+print("Filtered countries:", filtered_countries)
+print("Filtered data:", filtered_data)
+# Change the color of the chart to a color of your choice
+bar_chart(filtered_data, filtered_countries, "blue") 
+        </code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      self.assertIn("values[3]", self.getEditorText().replace(" ", ""), "Save the land_size value at index 3 as a float")
+      self.assertIn("filtered_data.append(land", self.getEditorText().replace(" ", ""), 
+      "Append the land_size value to the filtered data")
+
+myTests().main()
+        </tests>
+      </program>
+</activity>
+
   </subsection>
+ 
   <subsection xml:id="data-project">
     <title>Data Project</title>
     <p>Some other data sources https://www.nba.com/stats/players/traditional, https://steamdb.com/en/games,
