@@ -200,8 +200,9 @@
             <li>What are some problems or inconsistencies that you see in this data?
                Write them below. </li>
                <li>Do Ctrl-a to select all the data in the spreadsheet and paste it into an AI Tool like
-                Gemini or ChatGPT. Ask the AI tool to clean the data. 
-                Did it do a good job? 
+                Gemini or ChatGPT. Ask the AI tool to clean the data. What were the results? Did it 
+                do a good job? If this was real customer data, what privacy concerns would you have about 
+                sharing the data with a third-party AI tool? How could you avoid these concerns? 
                </li>
             <li>Google Sheets is also incorporating AI help to clean data. From the Data menu in Google Sheets, select Data Cleanup/Cleanup Suggestions. 
               Look through the suggestions. This tool will remove
