@@ -10,7 +10,7 @@
   <introduction>
     <p>Quick Links:
       <xref text="global" ref="dashboards, spreadsheets, visualizations, 
-      metadata, pandas, data-project, LOs-4-4, vocab-4-4"/>
+      metadata, data-coding, data-project, LOs-4-4, vocab-4-4"/>
     </p>
     <p>
       We live in a world of data! Every day, the Internet and our phones collect and share information
@@ -23,7 +23,11 @@
 
     <video youtube="22N_fDIAcB4" label="video-data-science" /> 
      
-   
+   <p>If you are interested in sports, you might also enjoy watching the first two minutes of this
+     <url href="https://www.youtube.com/watch?v=MpLHMKTolVw">NBA Data Scientist video</url> 
+     which desribes how data analytics has changed basketball. Sport data analytics is a growing field that 
+     uses data to improve performance and decision-making in sports!
+    </p>
 
   </introduction>
 
@@ -387,6 +391,67 @@
       </statement>
       <response/> 
       </activity>
+
+<activity label="data-operation-mcq">
+  <statement>
+    <p>
+      A fitness app for runners stores each run, the date, and the distance in miles that was run.
+      A user wants to see only runs that were at least 5 miles long.
+      Which operation should the application perform?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>Aggregate all distances and calculate their average.</p>
+      </statement>
+      <feedback>
+        <p>
+          Aggregation combines data to produce a summary, such as an average.
+          However, calculating the average would not identify only the runs
+          that were at least 5 miles long.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>Sort all records by distance in ascending order.</p>
+      </statement>
+      <feedback>
+        <p>
+          Sorting arranges records in a particular order. Although this would
+          place shorter runs before longer runs, it would not remove runs
+          shorter than 5 miles.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>Filter the records using the condition distance &gt;= 5.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Filtering selects only the records that satisfy a specified
+          condition. Applying the condition distance &gt;= 5 would return
+          runners B, C, and E.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>Clean the dataset by converting all distances to 5.</p>
+      </statement>
+      <feedback>
+        <p>
+          Data cleaning involves identifying and correcting problems or
+          inconsistencies in a dataset. Converting distances to 5 would change all the data.
+          It would not select only the runs that were at least 5 miles long.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
  </subsection>
 
  <subsection xml:id="visualizations">
@@ -651,9 +716,87 @@
     </choices>
     </activity>
 
+<activity label="attendance-data-mcq">
+  <statement>
+    <p>
+      A school collects attendance data for each student throughout the school year.
+      For each attendance record, the following information is stored:
+    </p>
+    <ul>
+      <li>The student's ID</li>
+      <li>The date</li>
+      <li>Whether the student was present or absent</li>
+      <li>The time the student arrived at school</li>
+    </ul>
+    <p>
+      Which of the following questions COULD BE answered using only the
+      data collected by the school? Select two answers.
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>
+          Which students have the highest number of absences during the school year?
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The student IDs and attendance records can be used to count
+          the number of absences for each student and identify those with
+          the highest totals.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>
+          Which students are absent most frequently because they are sick?
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          The attendance records indicate whether a student was absent, but
+          they do not explain the reason for the absence. Additional information
+          about the reasons for absences would be needed.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>
+          On which day of the week do students arrive late most frequently?
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The dates and arrival times can be analyzed to identify
+          late arrivals and determine which day of the week has the most
+          late arrivals.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>
+          Do students who participate in after-school sports have better
+          attendance than students who do not?
+        </p>
+      </statement>
+      <feedback>
+        <p>
+          The attendance data does not include information about participation
+          in after-school sports. Additional data about extracurricular
+          activities would be needed to answer this question.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
   </subsection>
 
-  <subsection xml:id="pandas">
+  <subsection xml:id="data-coding">
     <title>Algorithms and Python Code for Data Analysis</title>
 
     <p>In <xref ref="topic-2-5-algorithm-development"/>, we learned about common algorithms
@@ -768,6 +911,7 @@ myTests().main()
       </program>
   </activity>
 
+
       <note>
       <title>4.4.C.2</title>
       <p>
@@ -781,8 +925,8 @@ myTests().main()
     <p>Data analysis is all about asking questions and finding answers in the data! What questions
       can you ask about countries? For example, which country has the highest population? 
       What are the top 10 countries with the highest life expectancy? These are questions that we can answer 
-      by <term>filtering</term> the data, which measns to select only the rows of data that meet a certain 
-      condition using an if statement inside the loop.
+      by <term>filtering</term> the data, which means to select only the rows of data that meet a certain 
+      condition using an if statement inside the loop like below.
     </p>
 
     <program language="python">
@@ -801,8 +945,9 @@ for row in data:
   <activity label="csv_file_filter">
       <title>Filtering Data</title>
       <statement>
-        <p>The following code finds the country with the highest population. 
+        <p>The following code prints out the countries with a population less than 100 thousand.
           Change the loop to filter and print out the countries with a population greater than 200 million.
+          Then, change it to work for any given limit value passed as an argument to the function.
         </p>
       </statement>
       <program interactive="activecode" language="python" add-files="countries">
@@ -851,7 +996,8 @@ from unittest.gui import TestCaseGui
 class myTests(TestCaseGui):
   def testOne(self):
       self.assertIn("population&gt;", self.getEditorText().replace(" ", ""), "Change the if statement to filter using &gt;")
-      self.assertIn("filter_countries_by_population(countries,", self.getEditorText().replace(" ", ""), "Change the function to have 2 arguments: countries and a limit value")
+      self.assertIn("filter_countries_by_population(countries,limit):", self.getEditorText().replace(" ", ""), "Change the function to have 2 arguments: countries and limit")
+      self.assertIn("filter_countries_by_population(countries,200000000)", self.getEditorText().replace(" ", ""), "Change the function call to have 2 arguments: countries and 200000000")
       self.assertIn("India", self.getOutput(), "India should be printed because it has a population greater than 200 million")
       self.assertIn("Nigeria", self.getOutput(), "Nigeria should be printed because it has a population greater than 200 million")
 myTests().main()
@@ -881,6 +1027,83 @@ myTests().main()
       <response/>
     </activity>
 
+
+<activity label="average-filtered-scores-mcq">
+  <statement>
+    <p>
+      Consider the following AP pseudocode, which analyzes a list of test scores:
+    </p>
+    <program language="python">
+      <code>
+scores = [65, 80, 90, 72, 55, 88]
+count = 0
+total = 0
+for i in range(length(scores))
+{
+    if scores[i] &gt;= 70
+    {
+        count = count + 1
+        total = total + scores[i]
+    }
+}
+print(total / count)
+</code>
+    </program>
+    <p>
+      What does this algorithm display?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>The average of all six scores.</p>
+      </statement>
+      <feedback>
+        <p>
+          The algorithm does not include every score when calculating the
+          average. It only adds scores that are greater than or equal to 70.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The average of the scores that are at least 70.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The loop examines each score and adds it to total only
+          if it is at least 70. The variable count tracks how many scores
+          satisfy this condition. Dividing total by count calculates the
+          average of those qualifying scores.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The number of scores that are at least 70.</p>
+      </statement>
+      <feedback>
+        <p>
+          The variable count stores the number of scores that are at least 70,
+          but the algorithm displays total divided by count, not count itself.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The highest score in the dataset.</p>
+      </statement>
+      <feedback>
+        <p>
+          The algorithm does not compare scores to find the maximum value.
+          Instead, it calculates the average of the scores that satisfy
+          the condition.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
     <note>
       <title>4.4.C.4</title>
       <p>
@@ -893,18 +1116,11 @@ myTests().main()
     <p>The pattern of traversing a data set and applying filters or accumulators is
       a fundamental approach in data science and also meets the AP Create requirements! 
       In Python, you can also build visualizations using the turtle library to draw charts or
-    by using more complex libraries like matplotlib and pandas.  </p>
+    by using more complex libraries like matplotlib and pandas. The code below draws a bar chart using a turtle.
+    It is hidden but used in the next activity.
+   </p>
     
-    <activity label="turtle-bar-chart">
-      <title>Turtle Bar Chart Visualization</title>
-      <statement>
-        <p>Run the code below to draw a bar chart using turtle graphics. 
-          Change the code starting at line 64 to filter the data at index 3 
-          for the land in km sq. for the countries with a population greater than 200 million.
-          Then, visualize this filtered land size data for the countries with a large population.  </p>
-      </statement>
-
-    <program interactive="activecode" language="python" add-files="countries">
+    <program language="python" xml:id="turtle_barchart" label="turtle_barchart" filename="turtle_barchart.py">
       <code>
 import turtle
 
@@ -939,8 +1155,58 @@ def bar_chart(data, labels, color):
         scaled_height = (value/max_val) * target_max_height if max_val &gt; 0 else 0
         draw_bar(viz_turtle, scaled_height, labels[i], color)
         i += 1
+      </code>
+    </program>
 
-# Read in the file and store it in a list 
+    <activity label="turtle-bar-chart">
+      <title>Turtle Bar Chart Visualization</title>
+      <statement>
+        <p>Run the code below to draw a bar chart using turtle graphics. 
+          Change the code starting at line 32 to filter the data at index 3 
+          for the land in km sq. for the countries with a population greater than 200 million.
+          Then, visualize this filtered land size data for the countries with a large population.  </p>
+      </statement>
+
+    <program interactive="activecode" language="python" add-files="countries,turtle_barchart">
+      <preamble visible="no">
+import turtle
+
+# Turtle t will draw a bar of height, label, and color
+def draw_bar(t, height, label, color):
+    t.fillcolor(color)
+    t.begin_fill()              
+    t.left(90)
+    t.forward(height)
+    t.write(label, font=("Arial", 6, "normal"))
+    t.right(90)
+    t.forward(40)
+    t.right(90)
+    t.forward(height)
+    t.left(90)
+    t.end_fill()                 
+
+# Creates a local viz_turtle to draw a scaled bar chart of the values in the data list
+def bar_chart(data, labels, color):
+    max_val = max(data)
+    target_max_height = 200
+    num_bars = min(10, len(data))
+    screen = turtle.Screen()
+    # Rescale world coordinates to fit the data 
+    screen.setworldcoordinates(-5, -5, 40 * num_bars + 5, target_max_height + 10)
+    viz_turtle = turtle.Turtle()
+    viz_turtle.speed(0)
+
+    data = data[:num_bars]  # Limit to the first num_bars values
+    i = 0
+    for value in data:
+        scaled_height = (value/max_val) * target_max_height if max_val &gt; 0 else 0
+        draw_bar(viz_turtle, scaled_height, labels[i], color)
+        i += 1      
+     </preamble>
+      <code>
+# This program has hidden the addition of the turtle_barchart code
+# but uses bar_chart() function to draw a bar chart of the filtered data at the end of the program.
+
 def read_csv_file(filename):
     with open(filename) as inFile:
         data = inFile.read().split("\n")
@@ -975,7 +1241,7 @@ def filter_and_save_countries(countries):
         # TODO: save the land_size value to the filtered list
         if population &gt; 200000000:
            filtered_countries.append(country)
-           filtered_data.append(population)  # change population to land_size
+           filtered_data.append(population)  # TODO: change population to land_size
 
     # return both the filtered countries for the labels and the filtered data lists       
     return filtered_countries, filtered_data, 
@@ -985,7 +1251,7 @@ def filter_and_save_countries(countries):
 (filtered_countries, filtered_data) = filter_and_save_countries(countries)
 print("Filtered countries:", filtered_countries)
 print("Filtered data:", filtered_data)
-# Change the color of the chart to a color of your choice
+# TODO: Change the color of the chart to a color of your choice
 bar_chart(filtered_data, filtered_countries, "blue") 
         </code>
         <tests>
@@ -996,21 +1262,203 @@ class myTests(TestCaseGui):
       self.assertIn("values[3]", self.getEditorText().replace(" ", ""), "Save the land_size value at index 3 as a float")
       self.assertIn("filtered_data.append(land", self.getEditorText().replace(" ", ""), 
       "Append the land_size value to the filtered data")
+      self.assertNotIn("blue", self.getEditorText(), "Change blue to another color in the function call to bar_chart()")
 
 myTests().main()
         </tests>
       </program>
 </activity>
 
+    <activity label="analyze_barchart">
+      <statement>
+        <p>In the active code above, the code first created a bar chart of the countries with a population 
+          greater than 200 million. You may have noticed that India and China had the largest bars in the 
+          population bar chart first displayed. Then, you changed the code to filter the data by land size 
+          of those countries with a population greater than 200 million. How did the bar chart change? 
+          Which countries now have the largest bars in the land size bar chart? How does this compare to the population bar chart?
+          </p>
+      </statement>
+      <response/>
+    </activity>
   </subsection>
  
   <subsection xml:id="data-project">
     <title>Data Project</title>
-    <p>Some other data sources https://www.nba.com/stats/players/traditional, https://steamdb.com/en/games,
-      https://www.imdb.com/chart/top/, https://www.billboard.com/charts/artist-100/
+    <p>In this project, you will analyze a data set of your choice using Python.  
+      You can work in pairs or individually, as determined by your instructor.
+      You can use the countries data set we have been using in this lesson but 
+      analyze different columns, or use a different data set from the ones below, which 
+      are loaded into the active code area below. Use the filenames below to read them into a list 
+      in your code. </p>
+      <ul>
+         <li>
+          <url href="external/_static/datafiles/country_stats_2026.csv">country_stats_2026.csv</url>
+      </li>
+      <li>
+          <url href="external/_static/datafiles/fastfood2023.csv">fastfood2023.csv</url>
+          </li>
+           <li>
+          <url href="external/_static/datafiles/FIFA_World_Cup_2026_players.csv">FIFA_World_Cup_2026_players.csv</url>
+            </li>
+            <li>
+          <url href="external/_static/datafiles/nba_players_2023.csv">nba_players_2023.csv</url>
+            </li>
+          <li>
+          <url href="external/_static/datafiles/pokemon.csv">pokemon.csv</url>
+          </li>
+         <li>
+          <url href="external/_static/datafiles/spotify_alltime_top100_songs.csv">spotify_alltime_top100_songs.csv</url>
+         </li>
+      </ul> 
 
-      NBA Data Scientist video but it is 8 mins long (maybe cut it?): https://www.youtube.com/watch?v=MpLHMKTolVw
-    </p>
+          <activity label="data_project_choice">
+            <title>Data Project Choice</title>
+      <statement>
+        <p>Which data set did you choose for your data project? What is the question or goal you are 
+          trying to answer with your analysis? Which column of the data file will you use to answer 
+          this question? </p>
+      </statement>
+      <response/>
+    </activity>
+
+    <project label="data-project">
+      <title>Data Project</title>
+      <statement>
+        <p>After choosing your data set and your question to analyze, use the example code in this lesson
+          as a guide to read in the data file, filter the data, and accumulate values to answer your question.
+          You may choose to use the turtle library to visualize your results. The data files above 
+          and the turtle bar_chart() function are provided hidden in the code below.
+        </p>
+      </statement>
+       <program interactive="activecode" language="python" add-files="countries,fastfood2023,FIFA_World_Cup_2026_players,nba_players_2023,pokemon,spotify_alltime_top100_songs">
+      <preamble visible="no">
+import turtle
+
+# Turtle t will draw a bar of height, label, and color
+def draw_bar(t, height, label, color):
+    t.fillcolor(color)
+    t.begin_fill()              
+    t.left(90)
+    t.forward(height)
+    t.write(label, font=("Arial", 6, "normal"))
+    t.right(90)
+    t.forward(40)
+    t.right(90)
+    t.forward(height)
+    t.left(90)
+    t.end_fill()                 
+
+# Creates a local viz_turtle to draw a scaled bar chart of the values in the data list
+def bar_chart(data, labels, color):
+    max_val = max(data)
+    target_max_height = 200
+    num_bars = min(10, len(data))
+    screen = turtle.Screen()
+    # Rescale world coordinates to fit the data 
+    screen.setworldcoordinates(-5, -5, 40 * num_bars + 5, target_max_height + 10)
+    viz_turtle = turtle.Turtle()
+    viz_turtle.speed(0)
+
+    data = data[:num_bars]  # Limit to the first num_bars values
+    i = 0
+    for value in data:
+        scaled_height = (value/max_val) * target_max_height if max_val &gt; 0 else 0
+        draw_bar(viz_turtle, scaled_height, labels[i], color)
+        i += 1      
+     </preamble>
+      <code>
+# Read in a file and return a list of data
+def read_csv_file(filename):
+    with open(filename) as inFile:
+        data = inFile.read().split("\n")
+    # skip the header line at index 0 by copying index 1 to the end
+    data = data[1:]  
+    return data
+
+# TODO: Call the read_csv_file function to read in your chosen data file into a list
+
+
+# TODO: Write a filtering function to filter the data based on your question
+#   and the column (index) you are analyzing.  
+
+           
+
+# TODO: display your results to answer your question with print
+# Use the turtle bar_chart function (with data, labels, color arguments) which is built-in and hidden
+
+        </code>
+        <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      # remove comments
+      actual = "\n".join(
+                       line for line in self.getEditorText().splitlines()
+                      if line.strip() and not line.lstrip().startswith("#")
+                      )
+      self.assertIn("read_csv_file(\"", actual, "Call the read_csv_file function to read in your chosen data file")
+      self.assertIn("def filter", actual, "Write a filtering function to filter the data based on your question and the column (index) you are analyzing.")
+      self.assertIn("for", actual,"use a for loop to traverse the data in your filtering function")
+      self.assertIn("if", actual, "use an if statement to filter the data in your filtering function") 
+      self.assertIn(".append(", actual, "Use .append() to add the filtered values to a list") 
+      self.assertIn("print(", actual, "Use print() to display your results to answer your question")
+      self.assertIn("bar_chart(", actual,  "Use the bar_chart function to display the filtered data")
+
+myTests().main()
+        </tests>
+      </program>
+    </project>
+
+    <activity label="data_project_results">
+            <title>Data Project Results</title>
+      <statement>
+        <p>What were the results of your data analysis to answer your question? </p>
+      </statement>
+      <response/>
+    </activity>
+
+      <activity label="frq_list_data_project">
+            <title>Data Abstraction Reflection</title>
+      <statement>
+        <p>Consider a list used in your program above. How does your program benefit from the use of the list and data abstraction?
+          Suppose the data file was updated to include new data so that the list had more elements. 
+          How would this affect your program? 
+          Would you need to modify your code to account for the additional elements in the list and file?
+          If no changes would be necessary, explain why this is the case. </p>
+      </statement>
+      <response/>
+    </activity>
+
+      <activity label="frq_procedure_data_project">
+            <title>Procedural Abstraction Reflection</title>
+      <statement>
+        <p>Consider the filtering function that you wrote above and the function 
+          <c>bar_chart(data,labels,color)</c> which you may have used above.  
+          How do these functions demonstrate procedural abstraction and reduce the complexity of
+          your code? 
+          What are two possible different calls to one of these procedures that 
+          cause different outcomes? Describe the expected behavior of each call.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+
+
+     <activity label="frq_errors_data_project">
+            <title>Errors Reflection</title>
+      <statement>
+        <p>Consider the filtering function that you wrote above. 
+          Describe an error you encountered when writing the function and how
+          you fixed the error.  
+        Describe a modification that another programmer could make to your filtering function that would 
+        cause this procedure to have a logic error. Describe how the behavior of this procedure would change 
+        as a result of the error.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+
   </subsection>
   <subsection xml:id="LOs-4-4">
     <title>Learning Objectives Review</title>
@@ -1039,5 +1487,72 @@ myTests().main()
 
   <subsection xml:id="vocab-4-4">
    <title>Vocabulary Review</title>
+
+
+    <activity label="vocab-data">
+      <statement>
+        <p>
+          Review the vocabulary in this lesson. Drag the vocabulary term from the left and drop it
+          on its correct definition on the right.
+          Click the "Check Me" button to see if you are correct.
+        </p>
+      </statement>
+
+      <feedback>
+        <p>Find the words in the lesson above and try again.</p>
+      </feedback>
+
+      <cardsort>
+        <match>
+          <premise>data science</premise>
+          <response>a field that involves the study of data analysis</response>
+        </match>
+        <match>
+          <premise>data</premise>
+          <response>raw values or observations about the world</response>
+        </match>
+        <match>
+          <premise>information</premise>
+          <response>what people learn from data after analyzing it to identify patterns or meaning</response>
+        </match>
+        <match>
+          <premise>data aggregation</premise>
+          <response>collecting and combining data</response>
+        </match>
+        <match>
+          <premise>data filtering</premise>
+          <response>selecting only the rows of data that meet a certain condition</response>
+        </match>
+        <match>
+          <premise>data cleaning</premise>
+          <response>correcting or removing inconsistencies in data</response>
+        </match>
+        <match>
+          <premise>metadata</premise>
+          <response>data about data that describes properties of a digital item</response>
+        </match>
+        <match>
+          <premise>visualization</premise>
+          <response>graphical representation of data </response>
+        </match>
+        </cardsort>
+        </activity>
+
+       <!-- Save as LF  (not CRLF)  -->
+    <datafile xml:id="fastfood2023" label="fastfood2023" filename="fastfood2023.csv" hide="yes">
+      <pre source="_static/datafiles/fastfood2023.csv"></pre>
+    </datafile>
+        <datafile xml:id="FIFA_World_Cup_2026_players" label="FIFA_World_Cup_2026_players" filename="FIFA_World_Cup_2026_players.csv" hide="yes">
+          <pre source="_static/datafiles/FIFA_World_Cup_2026_players.csv"></pre>
+        </datafile>
+        <datafile xml:id="nba_players_2023" label="nba_players_2023" filename="nba_players_2023.csv" hide="yes">
+          <pre source="_static/datafiles/nba_players_2023.csv"></pre>
+        </datafile>
+        <datafile xml:id="pokemon" label="pokemon" filename="pokemon.csv" hide="yes">
+          <pre source="_static/datafiles/pokemon.csv"></pre>
+        </datafile>
+        <datafile xml:id="spotify_alltime_top100_songs" label="spotify_alltime_top100_songs" filename="spotify_alltime_top100_songs.csv" hide="yes">
+          <pre source="_static/datafiles/spotify_alltime_top100_songs.csv"></pre>
+        </datafile>
   </subsection>
 </section>
