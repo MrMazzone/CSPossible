@@ -433,8 +433,8 @@
       <feedback>
         <p>
           Correct! Filtering selects only the records that satisfy a specified
-          condition. Applying the condition distance &gt;= 5 would return
-          runners B, C, and E.
+          condition. Applying the condition distance &gt;= 5 would return only
+          the runs that are at least 5 miles long.
         </p>
       </feedback>
     </choice>
