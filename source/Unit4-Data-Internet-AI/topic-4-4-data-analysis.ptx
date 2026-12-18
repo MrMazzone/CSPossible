@@ -1019,7 +1019,7 @@ myTests().main()
       <statement>
         <p>After filtering the countries with a population greater than 200 million, we can confirm that the 
           results are correct by checking the output against the original data file. 
-          Open the <url href="https://runestone.academy/ns/books/published/cspossible/external/_static/datafiles/country_stats_2026.csv">
+          Open the <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/country_stats_2026.csv">
             countries data file</url> and check that the countries printed out by your program have a population 
           greater than 200 million. If you find any discrepancies, check your code to make sure it is filtering correctly.
           Which row do you find the first country with a population greater than 200 million in the data file?
@@ -1297,22 +1297,22 @@ myTests().main()
       in your code. </p>
       <ul>
          <li>
-          <url href="external/_static/datafiles/country_stats_2026.csv">country_stats_2026.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/country_stats_2026.csv">country_stats_2026.csv</url>
       </li>
       <li>
-          <url href="external/_static/datafiles/fastfood2023.csv">fastfood2023.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/fastfood2023.csv">fastfood2023.csv</url>
           </li>
            <li>
-          <url href="external/_static/datafiles/FIFA_World_Cup_2026_players.csv">FIFA_World_Cup_2026_players.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/FIFA_World_Cup_2026_players.csv">FIFA_World_Cup_2026_players.csv</url>
             </li>
             <li>
-          <url href="external/_static/datafiles/nba_players_2023.csv">nba_players_2023.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/nba_players_2023.csv">nba_players_2023.csv</url>
             </li>
           <li>
-          <url href="external/_static/datafiles/pokemon.csv">pokemon.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/pokemon.csv">pokemon.csv</url>
           </li>
          <li>
-          <url href="external/_static/datafiles/spotify_alltime_top100_songs.csv">spotify_alltime_top100_songs.csv</url>
+          <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/datafiles/spotify_alltime_top100_songs.csv">spotify_alltime_top100_songs.csv</url>
          </li>
       </ul> 
 
