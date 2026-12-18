@@ -1141,6 +1141,8 @@ def draw_bar(t, height, label, color):
 
 # Creates a local viz_turtle to draw a scaled bar chart of the values in the data list
 def bar_chart(data, labels, color):
+    if not data:
+        return
     max_val = max(data)
     target_max_height = 200
     num_bars = min(10, len(data))
@@ -1188,6 +1190,8 @@ def draw_bar(t, height, label, color):
 
 # Creates a local viz_turtle to draw a scaled bar chart of the values in the data list
 def bar_chart(data, labels, color):
+    if not data:
+        return
     max_val = max(data)
     target_max_height = 200
     num_bars = min(10, len(data))
