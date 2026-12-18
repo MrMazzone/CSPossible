@@ -297,6 +297,8 @@
       </p>
     </note>
 
+<idx><h>POGIL group activity</h><h>spreadsheet filtering</h></idx>
+<idx><h>projects</h><h>spreadsheet filtering</h></idx>
 
 
  <activity label="spreadsheet-filtering">
@@ -360,7 +362,10 @@
       </p>
     </note>
 
-   <activity label="spreadsheet-formula">
+    <idx><h>POGIL group activity</h><h>spreadsheet formulas</h></idx>
+    <idx><h>projects</h><h>spreadsheet formulas</h></idx>
+   
+    <activity label="spreadsheet-formula">
       <title>Spreadsheet Formulas</title>
       <statement>
         <p>Let’s use a formula to calculate the sum of all the populations in our countries spreadsheet to 
@@ -457,7 +462,7 @@
 
  <subsection xml:id="visualizations">
     <title>Data Visualizations</title>
-     
+    <idx><h>data</h><h>visualization</h></idx> 
 
     <p>Data is often presented in charts or graphs like below which make the data and patterns in the data 
       easier to understand. These are called <term>data visualizations</term> or <term>data viz</term>,
@@ -477,6 +482,8 @@
       </p>
     </note>
 
+    <idx><h>POGIL group activity</h><h>interpreting data visualization</h></idx>
+  
      <activity label="interpret-visualization">
       <title>Interpreting Visualizations</title>
       <statement>
@@ -523,6 +530,10 @@
       </p>
     </note>
 
+    <idx><h>POGIL group activity</h><h>spreadsheet visualizations</h></idx>
+    <idx><h>projects</h><h>spreadsheet visualizations</h></idx>  
+    <idx><h>spreadsheet</h><h>chart visualizations</h></idx>
+
     <activity label="spreadsheet-visualization">
      <title>Spreadsheet Visualizations</title>
     <statement>
@@ -567,6 +578,7 @@
 
   <subsection xml:id="metadata">
     <title>Metadata</title>
+    <idx>metadata</idx>
 
     <p>Metadata is what we know about the data, for example, the source of the data, the date it was collected,
       what columns of information are included and how they are measured.
@@ -800,6 +812,8 @@
   <subsection xml:id="data-coding">
     <title>Algorithms and Python Code for Data Analysis</title>
 
+    <idx><h>data</h><h>python coding</h></idx>
+
     <p>In <xref ref="topic-2-5-algorithm-development"/>, we learned about common algorithms
       to count, sum, and average data using Python loops. In this section, we will read in data
       from a file and analyze it using Python loops. 
@@ -845,6 +859,8 @@ print("The average of the scores is:", total / len(scores_list))
       <pre source="_static/datafiles/country_stats_2026.csv"></pre>
     </datafile>
 
+ <idx>reading files</idx>
+ <idx>accumulator pattern</idx>
 
  <activity label="read_csv_sum">
       <title>Reading a csv File to Accumulate Values</title>
@@ -929,6 +945,8 @@ myTests().main()
       by <term>filtering</term> the data, which means to select only the rows of data that meet a certain 
       condition using an if statement inside the loop like below.
     </p>
+
+    <idx><h>data</h><h>filtering in python</h></idx>
 
     <program language="python">
       <code>
@@ -1121,6 +1139,8 @@ print(total / count)
     It is hidden but used in the next activity.
    </p>
     
+   <idx>turtle bar chart</idx>
+   
     <program language="python" xml:id="turtle_barchart" label="turtle_barchart" filename="turtle_barchart.py">
       <code>
 import turtle
@@ -1289,6 +1309,9 @@ myTests().main()
  
   <subsection xml:id="data-project">
     <title>Data Project</title>
+
+    <idx><h>projects</h><h>data project</h></idx>
+
     <p>In this project, you will analyze a data set of your choice using Python.  
       You can work in pairs or individually, as determined by your instructor.
       You can use the countries data set we have been using in this lesson but 
