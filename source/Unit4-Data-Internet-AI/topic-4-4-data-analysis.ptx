@@ -25,7 +25,7 @@
      
    <p>If you are interested in sports, you might also enjoy watching the first two minutes of this
      <url href="https://www.youtube.com/watch?v=MpLHMKTolVw">NBA Data Scientist video</url> 
-     which desribes how data analytics has changed basketball. Sport data analytics is a growing field that 
+     which describes how data analytics has changed basketball. Sport data analytics is a growing field that 
      uses data to improve performance and decision-making in sports!
     </p>
 
@@ -71,14 +71,14 @@
               Which visualization did you use to find this information?
             </li>
             <li>Who might find this dashboard useful? What decisions could someone make using this information?</li>
-            <li>What one thing you learned or found interesting in this dashboard?</li>
+            <li>What is one thing you learned or found interesting in this dashboard?</li>
           </ol>
       </statement>
       <response/> 
       </activity>
 
       <p>Data scientists analyze vast amounts of <term>raw data</term> to uncover <term>information</term>,
-        insights and pattern learned from the data. This information leads to knowledge and wisdom as in the pyramid
+        insights and patterns learned from the data. This information leads to knowledge and wisdom as in the pyramid
       below and can then be used to make informed decisions.</p>
 
     <image source="_static/Unit4images/data-info-pyramid.jpg" alt="data-info-knowledge-pyramid" width="60%" />
@@ -99,7 +99,7 @@
     <p>Real-world data is often messy and incomplete. For example, people may enter the date on
       an input form as "3/15", "03-15", "March 15th", or "15 March" like in the image below.
       Data scientists often need to <term>clean</term> the data by making it more uniform. AI tools
-    can know help to automate the data cleaning process by looking for inconsistencies and standardizing the data.
+    can help automate the data cleaning process by looking for inconsistencies and standardizing the data.
     App designers can also help to reduce data cleaning by using dropdown menus or calendar controls to 
     enter the data in a standard format. 
     </p>
@@ -211,7 +211,7 @@
               column header B to select the entire column. From the Format menu, select 
               Number/Date. This will standardize the date format for all rows in this column.
             </li>
-            <li>Note that the Country column has inconsistent county names. From the Edit menu, 
+            <li>Note that the Country column has inconsistent country names. From the Edit menu, 
               select Find and Replace. In the Find field, type in "United States" and in the Replace field, type in "USA". 
               Click on Replace All. Also replace US with USA.
               Repeat this process for "United Kingdom" and replace it with "UK".
@@ -281,7 +281,7 @@
       </evaluation>
   </activity>
 
-   <p>You can <term>sort</term> columns in a spreadsheet to order the data alpabetically or numerically. You 
+   <p>You can <term>sort</term> columns in a spreadsheet to order the data alphabetically or numerically. You 
     can also <term>filter</term> columns to show only the rows that meet a certain condition. The following 
     activity will lead you through the process of sorting and filtering data in a spreadsheet. More 
     information on sorting and filtering can be found in this <url href="https://www.learnfree.org/episode/
@@ -645,7 +645,7 @@
         <choice>
           <statement>Compressing photos to reduce their file size</statement>
           <feedback>
-            <p>No, Compressing photos does not involve metadata.</p>
+            <p>No, compressing photos does not involve metadata.</p>
           </feedback>
         </choice>
       </choices>
@@ -815,7 +815,7 @@
     </note>
 
     <p>Let's review the accumulator pattern which traverses a list of data using a loop and an accumulator variable. 
-      The <c>sum</c> variable below is an accumulator variable that 
+      The <c>total</c> variable below is an accumulator variable that 
       adds up and accumulates values as the loop traverses the list. 
     </p>
 
@@ -824,17 +824,17 @@
 scores_list = [ 100, 90, 95, 85, 93 ]
 
 # Accumulator pattern to sum the values in a list
-sum = 0
+total = 0
 for item in scores_list:
-    sum += number
-print("The sum of the scores is:", sum)
-print("The average of the scores is:", sum / len(scores_list))
+    total += item
+print("The sum of the scores is:", total)
+print("The average of the scores is:", total / len(scores_list))
       </code>
     </program>  
 
     <p>We can use this same pattern with large data files that are read into lists. 
       Let's use the same countries data file that we used in the spreadsheet activities. 
-      Spreadsheet data is often stored in a text-file format called csv (Comma-Separated Values) like below,
+      Spreadsheet data is often stored in a text-file format called CSV (Comma-Separated Values) like below,
       that is easy for programs to read and process. Note that the number values need to be stored without commas
       separating the thousands because commas are used to separate columns.  
     </p>
@@ -965,7 +965,7 @@ countries = read_csv_file("country_stats_2026.csv")
 
 # This filtering function prints out the countries with a population less than 100 thousand.
 # Change it to print out the countries with a population greater than a limit value
-# Add a paramater called limit to the function
+# Add a parameter called limit to the function
 def filter_countries_by_population(countries):
     # for each row in the data file
     for country_row in countries:
@@ -1163,7 +1163,7 @@ def bar_chart(data, labels, color):
       <statement>
         <p>Run the code below to draw a bar chart using turtle graphics. 
           Change the code starting at line 32 to filter the data at index 3 
-          for the land in km sq. for the countries with a population greater than 200 million.
+          for land area in square kilometers for the countries with a population greater than 200 million.
           Then, visualize this filtered land size data for the countries with a large population.  </p>
       </statement>
 
