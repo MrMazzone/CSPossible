@@ -1326,8 +1326,11 @@ myTests().main()
       <statement>
         <p>After choosing your data set and your question to analyze, use the example code in this lesson
           as a guide to read in the data file, filter the data, and accumulate values to answer your question.
-          You may choose to use the turtle library to visualize your results. The data files above 
-          and the turtle bar_chart() function are provided hidden in the code below.
+           Use one of the data file names: country_stats_2026.csv, fastfood2023.csv, 
+           FIFA_World_Cup_2026_players.csv, nba_players_2023.csv, pokemon.csv, or 
+           spotify_alltime_top100_songs.csv which are provided in the active code area below.
+           Use the turtle bar_chart(data,labels,color) function which is provided hidden in the code below to 
+           visualize your filtered data.
         </p>
       </statement>
        <program interactive="activecode" language="python" add-files="countries,fastfood2023,FIFA_World_Cup_2026_players,nba_players_2023,pokemon,spotify_alltime_top100_songs">
