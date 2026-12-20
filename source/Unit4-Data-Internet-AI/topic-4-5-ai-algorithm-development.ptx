@@ -4,76 +4,46 @@
   <time minutes="90" />
   <title>AI Algorithm Development</title>
 
-  <idx>ai-algorithm-development</idx>
+  <idx>AI</idx>
+
   <introduction>
     <p>Quick Links:
-      <xref text="global" ref="deterministic-vs-probabilistic, rule-based-vs-trained-models,
+      <xref text="global" ref="classic, probabilistic, evaluating-AI-systems, expert-system-project,
       LOs-4-5, vocab-4-5"/>
     </p>
     <p>
-      In this topic, we compare deterministic and probabilistic algorithms and evaluate
-      strengths and limitations of rule-based systems and data-trained AI models.
+     In 1997, IBM's Deep Blue supercomputer defeated world chess champion Garry Kasparov in a six-game 
+     chess tournament for the first time! This was a historic milestone in the development of AI. 
+     However, Deep Blue could only play chess and relied on a database of chess knowledge and brute-force 
+     calculations to evaluate millions of possible moves.
+     </p>
+
+      <image source="_static/Unit4images/deepblue.jpg" alt="Deep Blue vs Kasparov" width="70%" />
+
+     <p>Early AI systems were rule-based programs that followed explicit instructions to solve problems. 
+     They were not generally smart, but they could perform specific tasks well if the rules were carefully 
+     designed. 
+     This is now called classic AI, or good old-fashioned AI (GOFAI), or symbolic AI, or rule-based AI. 
+     </p>
+    
+     <p>In the 2000s, AI has evolved into data-driven machine-learning systems that learn from 
+     data and make predictions or decisions, without built-in explicit rules. Vasts amounts of data on the internet and advances in computing power have enabled the development of generative AI systems like ChatGPT which was released in 2022. 
+   </p>
+   
+    <image source="_static/Unit4images/ai.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="70%" />
+
+     <p>
+     In this topic, we will compare rule-based AI systems and data-trained AI models to understand their strengths 
+     and limitations. We will develop AI algorithms and code using both AI systems, but this topic will mostly focus on classic rule-based AI. The next topic will focus 
+     on machine learning algorithms for data-trained AI systems.
     </p>
   </introduction>
 
-  <subsection xml:id="deterministic-vs-probabilistic">
-    <title>Deterministic and Probabilistic Algorithms</title>
+  <subsection xml:id="classic">
+    <title>Classic Rule-Based AI</title>
 
-    <note>
-      <title>4.5.A.1</title>
-      <p>
-        Many tools people use every day include both predictable steps and best-guess behavior.
-        A calculator performing arithmetic produces the same output every time for the same input.
-        Statistical AI systems (like spam filters and chatbots) use probability to choose what
-        output is most likely under uncertainty, which means they can still make mistakes even
-        when they behave consistently. Understanding these differences helps users decide when
-        results should be checked or verified.
-      </p>
-    </note>
-
-    <note>
-      <title>4.5.A.2</title>
-      <p>
-        A deterministic algorithm produces the same output every time it is given the same input,
-        so its behavior is predictable and repeatable.
-      </p>
-    </note>
-
-    <note>
-      <title>4.5.A.3</title>
-      <p>
-        A probabilistic algorithm makes decisions based on likelihoods rather than fixed rules.
-        Because it models uncertainty, it may produce outputs that include a confidence score or
-        probability estimate. For a given input, the system will often produce the same result when
-        the model and decision threshold stay the same, but the outcome can change if the threshold
-        is adjusted or the model is updated.
-      </p>
-    </note>
-
-    <note>
-      <title>4.5.A.4</title>
-      <p>
-        Probabilistic algorithms are often used for problems where inputs are incomplete, variable,
-        or ambiguous and there is no single clear rule-based solution, such as recognizing objects
-        in images, interpreting speech, filtering spam, or generating text. Because these systems
-        make best-guess decisions, programmers evaluate them by testing performance across many
-        examples and checking how often outputs are accurate, useful, and reliable for the intended context.
-      </p>
-    </note>
-
-    <note>
-      <title>4.5.A.5</title>
-      <p>
-        Testing deterministic and probabilistic algorithms requires different approaches.
-        Deterministic algorithms can be checked with fixed expected outputs, while probabilistic
-        algorithms are evaluated by testing performance across many examples and checking whether
-        outputs meet success criteria for the intended context.
-      </p>
-    </note>
-  </subsection>
-
-  <subsection xml:id="rule-based-vs-trained-models">
-    <title>Rule-Based Systems vs. Trained AI Models</title>
+    <p></p>
+ 
 
     <note>
       <title>4.5.B.1</title>
@@ -95,7 +65,147 @@
       </p>
     </note>
 
+    <p>Unplugged Activity: what strategies or rules do you have playing tic tac toe? Write down a set
+       of rules like "If the center is open, take it" or "If the opponent has two in a row, block them." 
+       Then play a few games with a partner, just following your rules, and see how well your rules work.
+    </p>
+
+    <activity label="tic-tac-toe">
+      <title>Tic Tac Toe</title>
+      <statement>
+        <p>Tic Tac Toe
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+import turtle
+import random
+
+# Set up the screen
+screen = turtle.Screen()
+print("Tic Tac Toe")
+
+# List to keep track of what is in each square
+moves = ["", "", "", "", "", "", "", "", ""]
+
+# Keep track of whether the game is over
+game_over = False
+
+# Create 9 square turtles in 3x3 grid
+squares = [] 
+for row in range(3):
+    for col in range(3):
+        square = turtle.Turtle()
+        square.shape("square")
+        square.penup()
+        square.speed(0)
+        # Position each square
+        x = -150 + col * 50
+        y = 150 - row * 50
+        square.goto(x, y)
+        square.color("green", "white")
+        # Attach a click handler to this square
+        square.onclick(lambda x, y, i=(row * 3 + col): click_square(i))
+        squares.append(square)  # add to list of squares
+
+# Computer chooses a random empty square
+def computer_move():
+    global game_over
+    # Keep choosing until an empty square is found
+    choice = random.randint(0, 8)
+    while moves[choice] != "":
+        choice = random.randint(0, 8)
+    # Computer plays O
+    make_move(choice, "O")
+    # Check for a winner
+    game_over = check_win()
+    
+# Check whether someone has won
+def check_win():
+    global game_over
+    
+    # TODO: Add 9 if statements to see if moves[0] == moves[1] == moves[2], 
+    
+    if moves.count("") == 0:
+        print("It's a tie!")
+        game_over = True
+    return game_over
+
+# Handle human mouse clicks
+def click_square(i):
+    global game_over
+    # if square is filled or game_over, exit
+    if game_over or moves[i] != "":
+        return
+    # Human plays X
+    make_move(i, "X")
+    # Check for a winner
+    game_over = check_win()
+    if not game_over:
+       # Let the computer play
+       computer_move()
+
+# Display a move on the board
+def make_move(i, mark):
+    moves[i] = mark  # save in moves
+    square = squares[i]
+    square.color("green")
+    square.write(mark, align="center",
+                 font=("Arial", 18, "bold"))
+    square.hideturtle()
+
+# listen for mouse clicks    
+turtle.listen()
+      </code>
+    </program>
+    </activity>
+
+    <p>- Rule-based AI: A programmer explicitly tells the computer what to do (win if possible, block the 
+      opponent, take the center, etc.).
+
+      - Reinforcement learning (RL): The computer learns which moves are good by playing many games and 
+      receiving rewards for winning and penalties for losing.</p>
+
+        <note>
+      <title>4.5.A.2</title>
+      <p>
+        A <term>deterministic algorithm</term>  produces the same output every time it is given the same input,
+        so its behavior is predictable and repeatable.
+      </p>
+    </note>
+    </subsection>
+
+
+<subsection xml:id="probabilistic">
+    <title>Probabilistic Data-Driven AI</title>
+ 
     <note>
+      <title>4.5.A.1</title>
+      <p>
+        Many tools people use every day include both predictable steps and best-guess behavior.
+        A calculator performing arithmetic produces the same output every time for the same input.
+        Statistical AI systems (like spam filters and chatbots) use probability to choose what
+        output is most likely under uncertainty, which means they can still make mistakes even
+        when they behave consistently. Understanding these differences helps users decide when
+        results should be checked or verified.
+      </p>
+    </note>
+
+    <note>
+      <title>4.5.A.3</title>
+      <p>
+        A <term>probabilistic algorithm</term> makes decisions based on likelihoods rather than fixed rules.
+        Because it models uncertainty, it may produce outputs that include a <term>confidence score</term> or
+        probability estimate. For a given input, the system will often produce the same result when
+        the model and <term>decision threshold</term> stay the same, but the outcome can change if the threshold
+        is adjusted or the model is updated.
+      </p>
+    </note>
+
+  
+
+  
+      <note>
       <title>4.5.B.3</title>
       <p>
         Some AI models use mathematical relationships to estimate likelihoods and make a best guess
@@ -105,6 +215,17 @@
       </p>
     </note>
 
+      <note>
+      <title>4.5.A.4</title>
+      <p>
+        Probabilistic algorithms are often used for problems where inputs are incomplete, variable,
+        or ambiguous and there is no single clear rule-based solution, such as recognizing objects
+        in images, interpreting speech, filtering spam, or generating text. Because these systems
+        make <term>best guess decisions</term>, programmers evaluate them by testing performance across many
+        examples and checking how often outputs are accurate, useful, and reliable for the intended context.
+      </p>
+    </note>
+    <p>Try https://tic-tac-toe-with-reinforcement-lear.vercel.app/ and https://awjuliani.github.io/web-rl-playground </p>
     <note>
       <title>4.5.B.4</title>
       <p>
@@ -115,7 +236,21 @@
         bright, high-quality photos may perform poorly on blurry or low-light images.
       </p>
     </note>
+  
+</subsection>
+<subsection xml:id="evaluating-AI-systems">
+    <title>Evaluating AI Systems</title>
 
+    <note>
+      <title>4.5.A.5</title>
+      <p>
+        Testing deterministic and probabilistic algorithms requires different approaches.
+        Deterministic algorithms can be checked with fixed expected outputs, while probabilistic
+        algorithms are evaluated by testing performance across many examples and checking whether
+        outputs meet success criteria for the intended context.
+      </p>
+    </note>
+  
     <note>
       <title>4.5.B.5</title>
       <p>
@@ -138,6 +273,18 @@
     </note>
   </subsection>
 
+  <subsection xml:id="expert-system-project">
+    <title>Expert System Project</title>
+
+    <p>
+      In this project, you will create an expert system that uses a rule-based approach to make
+      decisions or provide recommendations. You will define a set of rules based on expert knowledge
+      in a specific domain and implement them in a program that can interact with users to gather
+      information and provide outputs based on the rules.
+    </p>
+
+    </subsection>
+
   <subsection xml:id="LOs-4-5">
     <title>Learning Objectives Review</title>
 
@@ -158,5 +305,7 @@
 
   <subsection xml:id="vocab-4-5">
    <title>Vocabulary Review</title>
+
+
   </subsection>
 </section>
