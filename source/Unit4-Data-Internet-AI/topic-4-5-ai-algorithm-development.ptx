@@ -18,19 +18,19 @@
      calculations to evaluate millions of possible moves.
      </p>
 
-      <image source="_static/Unit4images/deepblue.jpg" alt="Deep Blue vs Kasparov" width="70%" />
+      <image source="_static/Unit4images/deepblue.jpg" alt="Deep Blue vs Kasparov" width="50%" />
 
      <p>Early AI systems were rule-based programs that followed explicit instructions to solve problems. 
-     They were not generally smart, but they could perform specific tasks well if the rules were carefully 
+     They were not generally smart, but they could perform specific tasks well, if the rules were carefully 
      designed. 
      This is now called classic AI, or good old-fashioned AI (GOFAI), or symbolic AI, or rule-based AI. 
      </p>
     
      <p>In the 2000s, AI has evolved into data-driven machine-learning systems that learn from 
-     data and make predictions or decisions, without built-in explicit rules. Vasts amounts of data on the internet and advances in computing power have enabled the development of generative AI systems like ChatGPT which was released in 2022. 
+     data and make predictions or decisions, without built-in explicit rules. Vasts amounts of data on the internet and advances in computing power have enabled the development of generative AI systems like ChatGPT which was released in 2022, reaching towards AGI (Artificial General Intelligence). These systems can perform a wide range of tasks, but they are not always predictable and can make mistakes.
    </p>
    
-    <image source="_static/Unit4images/ai.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="70%" />
+    <image source="_static/Unit4images/ai.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="80%" />
 
      <p>
      In this topic, we will compare rule-based AI systems and data-trained AI models to understand their strengths 
@@ -42,8 +42,15 @@
   <subsection xml:id="classic">
     <title>Classic Rule-Based AI</title>
 
-    <p></p>
- 
+    <idx>rule-based AI</idx>
+    <idx>classic AI</idx>
+    
+    <p>How can we create an AI that can play tic tac toe? One approach is to use classic 
+      <term>rule-based AI</term> with a set of instructions or rules to follow as its algorithm. 
+      Another way is to use <term>data-driven AI</term> with machine learing algorithms to learn 
+      patterns from data and experience.  </p>
+
+    <image source="_static/Unit4images/ai-tictactoe.png" alt="Tic Tac Toe" width="60%" />
 
     <note>
       <title>4.5.B.1</title>
@@ -57,7 +64,7 @@
     <note>
       <title>4.5.B.2</title>
       <p>
-        Rule-based systems use explicit rules created by people. They are predictable and easier to
+        <term>Rule-based systems</term> use explicit rules created by people. They are predictable and easier to
         test, but can struggle with complex real-world situations that are variable, ambiguous, or
         hard to capture with rules, such as identifying spam messages that change over time.
         A spam filter that relies only on fixed keyword rules may miss new scams or incorrectly flag
@@ -65,10 +72,25 @@
       </p>
     </note>
 
-    <p>Unplugged Activity: what strategies or rules do you have playing tic tac toe? Write down a set
-       of rules like "If the center is open, take it" or "If the opponent has two in a row, block them." 
-       Then play a few games with a partner, just following your rules, and see how well your rules work.
-    </p>
+     <idx><h>unplugged</h><h>tic tac toe AI rules</h></idx>
+
+    <activity label="unplugged-tictactoe">
+      <title>Unplugged Tic Tac Toe</title>
+      <statement>
+        <p>In pairs, play tic tac toe on paper. If you don't have a partner, play against yourself or run the coding activity below to play. Think about whatstrategies you use to try to win. Then, imagine you are programming a rule-based AI system to play tic-tac-toe.
+        </p>
+
+        <ul>
+          <li>Write a set of 3 or 4 ordered rules for the AI to follow as if statements. For example, "If the opponent has two in a row, block them." Write your rules below.</li>
+          <li>Play several games on paper following your rules exactly. After playing, evaluate your rules. How well did they work? Did you encounter situations where your rules weren't sufficient?
+          </li>
+          <li>What are the advantages of giving a computer explicit rules to follow? What kinds of situations 
+            might be difficult to handle with a fixed set of rules</li>
+            </ul>
+            </statement>
+            <response/>
+            </activity>
+
 
     <activity label="tic-tac-toe">
       <title>Tic Tac Toe</title>
