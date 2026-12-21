@@ -1058,7 +1058,6 @@
           <premise>Personally Identifiable Information (PII)</premise>
           <response>sensitive information that can be used to identify a specific individual</response>
         </match>
-        <match></match>
         <match>
           <premise>Data Breach</premise>
           <response>a cyber attack when sensitive data is accessed, disclosed, or stolen by an unauthorized party</response>
