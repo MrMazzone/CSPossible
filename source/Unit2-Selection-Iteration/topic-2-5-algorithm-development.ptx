@@ -463,7 +463,7 @@ class myTests(TestCaseGui):
     def test1(self):
         code = self.getEditorText().replace(" ","")
         self.assertIn("range(1,11)", code, "Change to range(1,11) to count 1 to 10")
-        self.assertIn("number&lt;=10", code, "Change while loop to number &lt;= 10 to include 10")
+        self.assertTrue("number&lt;=10" in code or "number&lt;11" in code, "Change while loop to number &lt;= 10 to include 10")
         self.assertIn("55",self.getOutput(), "The sum of 1 to 10 is 55")
   
 myTests().main()
@@ -503,9 +503,11 @@ class myTests(TestCaseGui):
           self.assertIn("=0",self.getEditorText().replace(" ",""), "Initialze the loop variable to 0")
           self.assertIn("while",self.getEditorText(), "Use a while loop")
           self.assertIn("&lt;",self.getEditorText(), "Use &lt; or &lt;=in the loop condition")
-          self.assertIn("+=1",self.getEditorText().replace(" ",""), "Update the loop variable with += 1")
+          code = self.getEditorText().replace(" ","")
+          self.assertTrue("+=1" in code or "=number+1" in code, "Update the loop variable with += 1")
           self.assertIn("0\n1\n2\n3\n4\n5\n6",self.getOutput(), "Print output from 0 to 6")
-          self.assertNotIn("for",self.getEditorText(), "Don't use a for loop")
+          lines = [line.strip() for line in self.getEditorText().split("\n")]
+          self.assertFalse(any(line.startswith("for ") or line.startswith("for(") for line in lines), "Don't use a for loop")
           self.assertNotIn("7",self.getOutput(), "Only output 0 - 6, not 7")
   
 myTests().main()
