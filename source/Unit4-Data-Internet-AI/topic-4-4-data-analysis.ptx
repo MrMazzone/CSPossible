@@ -492,7 +492,7 @@
         <image source="_static/Unit4images/infographic.gif" alt="visualization" width="70%" />
         <ol>
           <li>What is the data shown in this visualization?</li>
-          <li>What type of data is used — text, numbers, geolocation, date and time, etc.?</li>
+          <li>What type of data is used (e.g. text, numbers, geolocation, date and time, etc.)?</li>
           <li>What conclusions can you draw from the data?</li>
           <li>How is the data presented in the visualization that makes it easy to understand and use?</li>
           <li>What are the drawbacks of this visualization?</li>
@@ -838,11 +838,11 @@
       <code>
 scores_list = [ 100, 90, 95, 85, 93 ]
 
-# Accumulator pattern to sum the values in a list
+# Accumulator pattern to add the values in a list
 total = 0
 for item in scores_list:
     total += item
-print("The sum of the scores is:", total)
+print("The total for the scores is:", total)
 print("The average of the scores is:", total / len(scores_list))
       </code>
     </program>  
@@ -1126,13 +1126,13 @@ print(total / count)
     <note>
       <title>4.4.C.4</title>
       <p>
-        Many data analysis programs follow a common pattern: traverse a data set, apply a condition
+        Many data analysis programs follow a common pattern: traverse a dataset, apply a condition
         to keep or skip items, update an accumulator (such as a count, total, or maximum), and then
         produce output (a summary value, a new filtered collection, or a visualization-ready result).
       </p>
     </note>
 
-    <p>The pattern of traversing a data set and applying filters or accumulators is
+    <p>The pattern of traversing a dataset and applying filters or accumulators is
       a fundamental approach in data science and also meets the AP Create requirements! 
       In Python, you can also build visualizations using the turtle library to draw charts or
     by using more complex libraries like matplotlib and pandas. The code below draws a bar chart using a turtle.
@@ -1140,7 +1140,7 @@ print(total / count)
    </p>
     
    <idx>turtle bar chart</idx>
-   
+
     <program language="python" xml:id="turtle_barchart" label="turtle_barchart" filename="turtle_barchart.py">
       <code>
 import turtle
@@ -1308,14 +1308,15 @@ myTests().main()
   </subsection>
  
   <subsection xml:id="data-project">
-    <title>Data Project</title>
+    <title>Data Project Coding Challenge</title>
 
     <idx><h>projects</h><h>data project</h></idx>
+    <idx><h>coding challenge</h><h>data project</h></idx>
 
-    <p>In this project, you will analyze a data set of your choice using Python.  
+    <p>In this project, you will analyze a dataset of your choice using Python.  
       You can work in pairs or individually, as determined by your instructor.
-      You can use the countries data set we have been using in this lesson but 
-      analyze different columns, or use a different data set from the ones below, which 
+      You can use the countries dataset we have been using in this lesson but 
+      analyze different columns, or use a different dataset from the ones below, which 
       are loaded into the active code area below. Use the filenames below to read them into a list 
       in your code. </p>
       <ul>
@@ -1342,7 +1343,7 @@ myTests().main()
           <activity label="data_project_choice">
             <title>Data Project Choice</title>
       <statement>
-        <p>Which data set did you choose for your data project? What is the question or goal you are 
+        <p>Which dataset did you choose for your data project? What is the question or goal you are 
           trying to answer with your analysis? Which column of the data file will you use to answer 
           this question? </p>
       </statement>
@@ -1352,7 +1353,7 @@ myTests().main()
     <project label="data-project">
       <title>Data Project</title>
       <statement>
-        <p>After choosing your data set and your question to analyze, use the example code in this lesson
+        <p>After choosing your dataset and your question to analyze, use the example code in this lesson
           as a guide to read in the data file, filter the data, and accumulate values to answer your question.
            Use one of the data file names: country_stats_2026.csv, fastfood2023.csv, 
            FIFA_World_Cup_2026_players.csv, nba_players_2023.csv, pokemon.csv, or 
