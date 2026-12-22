@@ -83,8 +83,10 @@
     
       <p><term>Rule-based AI systems</term> have built-in IF-THEN rules that guide their decision-making 
         process. In the activity above, you created a set of rules for a tic-tac-toe AI that you will add to
-        the code in the next activity. You may have also noticed that some situations were hard to capture in 
-        fixed rules. Another example of a rule-based system is a spam filter that uses a set of rules to 
+        the code in an activity below. You may have also noticed that some situations were hard to capture in 
+        fixed rules. </p>
+
+        <p>Another example of a rule-based system is a spam filter that uses a set of rules to 
         determine whether an email is spam or not.  One possible spam rule could be "If the email contains at 
         least 3 spam keywords like "urgent", "free", "prize", etc., then mark it as spam." 
         Another indicator of spam is if the email contains a large number of mispelled words. However, 
@@ -103,13 +105,88 @@
       </p>
     </note>
 
-    <p>mcq with spam rules?</p>
-
+    <activity label="spam-detection-match">
+  <title>Rule-Based Spam Detection</title>
+  <statement>
     <p>
-     
-      
-        
+      A software developer creates a simple spam filter using the following rules:
     </p>
+    <ul>
+      <li>
+        If an email contains at least 3 keywords from this list [ "prize", "urgent", "free", "offer", "win", "hurry", "click here", "congratulations"], classify it as spam.
+      </li>
+    </ul>
+    <p>
+      Drag each email from the left and drop it into
+      the classification that the computer would assign following the rule above exactly. 
+      Note that the computer might not be right!
+      Click the "Check Me" button to see if you are correct.
+    </p>
+  </statement>
+
+  <feedback>
+    <p>
+      Remember that the computer only follows the rule for checking for spam keywords.
+      It does not understand the actual meaning or intent of an email.
+      There can be false positives and false negatives where a legitimate email is classified as spam or a 
+      spam email is classified as not spam.
+    </p>
+  </feedback>
+
+  <cardsort>
+    <match>
+      <premise>
+       <line>Subject: Congratulations! You won a prize!</line>
+        <line>Click here to claim your free prize! Hurry, this offer expires soon!</line>
+      </premise>
+      
+      <premise>
+        <line>Subject: Congratulations!</line>
+        <line>Congratulations on winning the school spelling bee! You win a free book! 
+        Come by the office to claim your prize.</line>
+      </premise>
+      <response>Spam</response>
+    </match>
+
+    <match>
+      <premise>
+        <line>Subject: Your package is ready
+        </line>
+       <line>Your order has shipped. Track your delivery using the
+        link below.</line>
+      </premise>
+     
+      <premise>
+        <line>Subject: Special offer just for you!
+        </line>
+        <line>Earn extra money working from home. No experience needed.
+        Reply to learn more.</line>
+      </premise>
+      <response>Not Spam</response>
+    </match>
+  </cardsort>
+</activity>
+
+ <activity label="spam-detection-reflect">
+  <title>Rule-Based Spam Detection Reflection</title>
+  <statement>
+    <p>
+      After completing the matching exercise above using the following spam filter rule: 
+    </p>
+    <ul>
+      <li>
+        If an email contains at least 3 keywords from this list [ "prize", "urgent", "free", "offer", "win", "hurry", "click here", "congratulations"], classify it as spam.
+      </li>
+    </ul>
+    <p>
+      Reflect on the effectiveness of this rule-based approach to spam detection. 
+      What are its strengths and weaknesses? Which emails were incorrectly classified, and why? How might you improve the spam filter to reduce false positives and false negatives?
+    </p>
+  </statement>
+  <response/>
+    </activity>
+
+    <p>Let's create our own rule-based AI for Tic Tac Toe.</p>
 
     <activity label="tic-tac-toe-rule-based">
       <title>Tic Tac Toe</title>
@@ -254,7 +331,91 @@ myTests().main()
       </p>
     </note>
 
-    <p>mcq predict next deterministic move</p>
+    <activity label="tic-tac-toe-rule-trace-mcq">
+  <statement>
+    <p>
+      A tic-tac-toe AI uses the following rules in order:
+    </p>
+    <ol>
+      <li>
+        If the center square is empty, place an "O" there.
+      </li>
+      <li>
+        Otherwise, if the top-left corner is empty, place an "O" there.
+      </li>
+      <li>
+        Otherwise, place an "O" in the first available square,
+        checking positions 0 through 8 in order.
+      </li>
+    </ol>
+    <p>
+      The current board is shown below, where X represents the human
+      player and O represents the computer and numbers represent the numbers for the empty squares
+      and it's O's turn:
+    </p>
+    <pre>
+  X | O | 
+ -----------
+    | O | 
+ -----------
+  X |   | X
+    </pre>
+    <p>
+      Which square will the computer (O) select for its next move?
+    </p>
+  </statement>
+
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>The bottom-middle square (position 8).</p>
+      </statement>
+      <feedback>
+        <p>
+          Position 8 is available and would lead to a win, but the computer checks positions
+          in order and will select the first available square.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The top-right square (position 2).</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The center square (position 4) is occupied, so the
+          first rule does not apply. The top-left corner (position 0)
+          is also occupied, so the second rule does not apply.
+          The computer then checks positions 0 through 8 in order.
+          Position 0 and position 1 are occupied, so it selects
+          position 2, the first available square.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The middle-right square (position 5).</p>
+      </statement>
+      <feedback>
+        <p>
+          Position 5 is available, but position 2 is also available
+          and comes earlier when checking squares in order.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The center square (position 4).</p>
+      </statement>
+      <feedback>
+        <p>
+          The center square is already occupied by O, so the computer
+          cannot place another mark there.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
 
     <p>There is a deterministic algorithm called Minimax which buids a tree of all possible moves and their 
       outcomes in a turn-based deterministic game like Tic Tac Toe or Chess and evaluates each path to 
@@ -267,12 +428,71 @@ myTests().main()
     </p>
     <p>Try the following <url href="https://minimax-visualizer.vercel.app/">Tic Tac Toe Minimax visualizer</url>
     Slide the speed bar to the right, and make 2 moves to then see the AI explore all possible moves. 
-    For example, the following image shows the 3 possible moves for X where the left most move leads to a win. </p>
+    For example, the following image shows the 3 possible moves for X where the left most move leads to a win along the diagonal. </p>
     <image source="_static/Unit4images/xwins.png" alt="Minimax 3 X moves" width="60%" />
   
-    <p>mcq predict next deterministic move</p>
 
-
+<activity label="rules-deterministic-mcq">
+  <statement>
+    <p>
+      Credit card companies monitor shopping transactions that seem suspicious in case your credit card number 
+      has been stolen. One fraud detection software uses a set of rules to determine whether a transaction is 
+      classified as suspicious or not. An example rule is:: IF an order 
+      exceeds a certain amount and comes from an unfamiliar location, THEN flag it as suspicous.
+      Which TWO statements best describe this AI system?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>It is a data-driven AI system because it analyzes shopping transcactions.</p>
+      </statement>
+      <feedback>
+        <p>
+          Data-driven AI systems learn patterns from data. This system does not
+          learn from examples; it follows rules explicitly created by a programmer.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>It is a rule-based AI system because it follows explicit instructions created by a programmer.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Rule-based AI systems use explicit IF-THEN rules to guide
+          their decisions. In this example, the system checks for specific
+          keywords and follows a rule to classify a transaction as suspicious or not.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>It is a deterministic algorithm because the same transaction will always produce the same classification.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! A deterministic algorithm produces the same output whenever
+          it receives the same input. Since this system follows fixed rules,
+          the same transaction will always produce the same classification.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>It is a generative AI system because it generates classifications.</p>
+      </statement>
+      <feedback>
+        <p>
+          Generative AI systems generate new content, such as text or images.
+          This system only classifies transactions as suspicious or not suspicious based on
+          predefined rules.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+    
     </subsection>
 
 
