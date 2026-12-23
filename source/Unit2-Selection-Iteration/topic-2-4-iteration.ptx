@@ -246,7 +246,8 @@ while condition:
           class myTests(TestCaseGui):
             def test1(self):
               self.assertIn("2",self.getEditorText(), "Initialize the loop variable count to 2")
-              self.assertIn("10",self.getEditorText(), "Test the loop variable count to be less than or equal to 10")
+              code = self.getEditorText().replace(" ","")
+              self.assertTrue("10" in code or "11" in code, "Test the loop variable count to be less than or equal to 10 (or less than 11)")
               self.assertIn("2\n3\n4\n5\n6\n7\n8\n9\n10",self.getOutput(), "Output 2 to 10")
 
           myTests().main()
@@ -393,7 +394,8 @@ for i in range(0, 10, 1):
 
           class myTests(TestCaseGui):
             def test1(self):
-              self.assertIn("range(10)",self.getEditorText(), "Change to range(10)")
+              code = self.getEditorText().replace(" ","")
+              self.assertTrue("range(10)" in code or "range(0,10)" in code, "Change to range(10)")
               self.assertIn("0\n1\n2\n3\n4\n5\n6\n7\n8\n9",self.getOutput(), "Output 0 to 9")
 
           myTests().main()
@@ -606,7 +608,8 @@ for i in range(0, 10, 1):
             def test1(self):
               self.assertNotIn("count=10",self.getEditorText().replace(" ",""), 
               "Initialize the loop variable count to 1, not 10")
-              self.assertIn("&lt;=",self.getEditorText(), "Test the loop variable count to be less than or equal to 10")
+              self.assertTrue("&lt;=" in self.getEditorText() or "&lt;11" in self.getEditorText().replace(" ",""),
+              "Test the loop variable count to be less than or equal to 10 (or less than 11)")
               self.assertIn("1\n2\n3\n4\n5\n6\n7\n8\n9\n10",self.getOutput(), "Output 1 to 10")
 
           myTests().main()
@@ -731,7 +734,7 @@ while i &lt; 10:
             def test1(self):
               self.assertIn("for",self.getEditorText(), "Change to a for loop")
               self.assertNotIn("+=",self.getEditorText(), "count += 1 is not needed in a for loop since it increments automatically")
-              self.assertNotIn("0",self.getEditorText(), "count = 0 is not needed in a for loop since it starts at 0 by default")
+              self.assertNotIn("count=0",self.getEditorText().replace(" ",""), "count = 0 is not needed in a for loop since it starts at 0 by default")
               self.assertIn("0\n1\n2\n3\n4",self.getOutput(), "Output 0 to 4")
 
           myTests().main()

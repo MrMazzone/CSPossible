@@ -228,7 +228,7 @@ Your score is?
           class myTests(TestCaseGui):
             def test1(self):
               self.assertIn("years old",self.getOutput(),"output")
-              self.assertNotIn("Dani",self.getOutput(),"Change Dani to a different name")
+              self.assertNotIn("Hello Dani you are 16 years old",self.getOutput(),"Change the variable values")
           myTests().main()
         </tests>
       </program>

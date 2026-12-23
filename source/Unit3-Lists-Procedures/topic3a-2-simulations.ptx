@@ -120,10 +120,24 @@ print("Percentage of heads:", (heads / 20) * 100, "%")
 from unittest.gui import TestCaseGui
 
 class myTests(TestCaseGui):
+    def printed(self, label):
+        for line in self.getOutput().split("\n"):
+            if line.startswith(label):
+                try:
+                    return float(line[len(label):].replace("%", "").strip())
+                except ValueError:
+                    return None
+        return None
+
     def test1(self):
         code = self.getEditorText().replace(" ", "")
-        self.assertIn("range(100)", code, "Change the range to 100")
-        self.assertIn("heads/100", code, "Calculate the percentage of heads with 100 flips correctly")
+        heads = self.printed("Number of heads:")
+        tails = self.printed("Number of tails:")
+        percent = self.printed("Percentage of heads:")
+        flips = heads + tails if heads is not None and tails is not None else None
+        self.assertTrue("range(100)" in code or flips == 100, "Change the range to 100")
+        self.assertTrue("heads/100" in code or (flips == 100 and percent is not None and abs(percent - heads) &lt; 0.001),
+                        "Calculate the percentage of heads with 100 flips correctly")
 
 myTests().main()
 </tests>

@@ -310,7 +310,8 @@
 
         class myTests(TestCaseGui):
             def testOne(self):
-                self.assertIn("range(20,4,-5)", self.getEditorText().replace(" ", ""), "Change the range")
+                code = self.getEditorText().replace(" ", "")
+                self.assertTrue(any("range(20,%d,-5)" % stop in code for stop in range(5)), "Change the range")
                 self.assertIn("20\n15\n10\n5", self.getOutput(), "Checking output")
                 
         myTests().main()
