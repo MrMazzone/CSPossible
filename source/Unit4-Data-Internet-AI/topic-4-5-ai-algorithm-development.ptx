@@ -503,7 +503,8 @@ myTests().main()
       the same output. But games are often more fun if they have some element of unpredictability which
       can be added with random moves. <term>Probabilistic algorithms</term> make decisions based on
       probabilities or random numbers, instead of following a fixed set of rules. For example, a probabilistic 
-      tic-tac-toe AI might choose its next move based on the likelihood of winning or blocking the opponent, 
+      tic-tac-toe AI might choose its next move randomly or make a <term>best-guess</term> for the best move  
+      using probabilities or the likelihood of that move leading to a win learned, 
       rather than always trying squares in a fixed order. This can make the AI's behavior less predictable and 
       more challenging for human players.
     </p>
@@ -531,6 +532,69 @@ myTests().main()
         is adjusted or the model is updated.
       </p>
     </note>
+
+
+<activity label="decision-threshold-mcq">
+  <statement>
+    <p>
+      A spam detection system uses a probabilistic machine learning model to determine whether an email is spam.
+      For each email, it produces a confidence score between 0 and 1.
+      The system classifies an email as spam if its confidence score is at least 0.8.
+      An email receives a confidence score of 0.75.
+      Which of the following describes what happens if the decision threshold is changed to 0.7?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>The email is now classified as spam.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The email has a confidence score of 0.75, which is greater than
+          or equal to the new threshold of 0.7. Therefore, the system classifies
+          it as spam.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The email is now classified as legitimate because the threshold decreased.</p>
+      </statement>
+      <feedback>
+        <p>
+          Lowering the threshold makes it easier for an email to be classified
+          as spam, not legitimate. Since 0.75 is greater than 0.7, the email
+          is classified as spam.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model must be retrained before the email can be classified.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing a decision threshold does not require retraining the model.
+          The existing confidence score can simply be compared against the new
+          threshold to determine the classification.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The confidence score automatically increases to 0.8.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing the decision threshold does not change the confidence score.
+          The score remains 0.75, but the lower threshold changes how the
+          system interprets that score.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
 
     <p>Python has a <c>random.choices(list, weights, k=number_of_choices)</c> function that allows you to 
       select elements from a list based on their weights (probabilities). 
@@ -572,7 +636,7 @@ myTests().main()
       </activity>
 
     <p>Try the following Tic Tac Toe code where the AI makes decisions based on probabilities. 
-      Initially, all board squares have equal probability of being chosen, but you can change the 
+      Initially, all board squares have equal probability or <term>confidence score</term> of being chosen, but you can change the 
       probabilities to make the AI more likely to choose certain squares. For example, you could increase the 
       probability of choosing the center square or corner squares. This will make the AI's behavior less 
       predictable and more challenging for human players.
@@ -710,6 +774,74 @@ myTests().main()
       </p>
     </note>
 
+
+<activity label="probabilistic-model-uncertainty-mcq">
+  <statement>
+    <p>
+      A weather forecasting model predicts the probability of rain using
+      temperature, humidity, air pressure, and historical weather patterns.
+      Which of the following best explains why the model might produce an
+      inaccurate prediction? In other words, why does it sometimes rain even
+      when the weather forecast said it wouldn't?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>Probabilistic models always produce different predictions for the same input.</p>
+      </statement>
+      <feedback>
+        <p>
+          Probabilistic models do not necessarily produce different predictions
+          for the same input. When the model and its settings remain unchanged,
+          it may consistently produce the same prediction. However, the
+          prediction can still be inaccurate.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The model is based on historical patterns that may not exactly match the current 
+          weather conditions.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Probabilistic models use mathematical relationships and
+          patterns to estimate likely outcomes. If their assumptions or
+          historical patterns do not accurately represent current conditions,
+          their predictions may be incorrect.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model cannot make predictions when some historical data is available.</p>
+      </statement>
+      <feedback>
+        <p>
+          Historical data is commonly used to help probabilistic models identify
+          patterns and estimate likelihoods. Having historical data does not
+          prevent a model from making predictions, although the quality and
+          relevance of that data can affect accuracy.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model uses mathematical relationships instead of fixed rules.</p>
+      </statement>
+      <feedback>
+        <p>
+          Using mathematical relationships rather than fixed rules is a
+          characteristic of many probabilistic models, not necessarily a
+          reason for inaccurate predictions. Accuracy depends on how well
+          the model's assumptions and relationships represent the real world.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
     <p><term>Reinforcement Learning (RL)</term> is a type of machine learning where an agent learns to make
      decisions by interacting with an environment and receiving rewards or penalties for its actions, for 
     example winning or losing a game. In Tic Tac Toe, we can run a learning algorithm where the 
@@ -769,8 +901,10 @@ qtable = {
         <p>Run the following code to play Tic Tac Toe with an AI that uses a qtable of probabilities
           that it learned through reinforcement learning. Now the AI is too tough to beat! Let's add an easy 
           mode to make it more fun for the player. In computer_move(), the computer chooses the position with the highest 
-          score in the qtable. Change the code so that the computer occasionally makes mistakes 30% of the time and chooses a random board position from 0 to 8 instead of using the qtable. You will need to use <c>random.randint(0, 10)</c> to see if it is less than 3 to do 30% of the time, and you will 
-          need <c>random.randint(0, 8)</c> to choose a random board position 0 to 8. You should use the qtable the rest of the time. Test your code and see if it is easier to win.         
+          score in the qtable. Change the code so that the computer occasionally makes mistakes 30% of the 
+          time and chooses a random board position from 0 to 8 instead of using the qtable. You will need to 
+          check if <c>random.randint(0, 10)</c> is less than 3 to do 30% of the time, and you 
+          will need <c>random.randint(0, 8)</c> to choose a random board position 0 to 8. You should use the qtable the rest of the time. Test your code and see if it is easier to win.         
         </p>
       </statement>
       <program interactive="activecode" language="python">
@@ -974,6 +1108,21 @@ myTests().main()
     </program>
     </activity>
 
+    <p>With the Tic Tac Toe game, we experimented with both rule-based and data-driven AI approaches. Both 
+      solutions or even a hybrid solution work for this game. For some problems, one approach may work better 
+      than the other. Rule-based systems are better for problems with clear, well-defined rules and 
+      predictable outcomes. Probabilistic systems are better for problems with uncertainty where it is 
+      difficult to write rules.</p>
+
+      <p>In the early days of AI, chatbots that used natural languages like English were very difficult to 
+        program using rule-based AI. Human languages are inherently difficult because they are ambiguous and 
+        context-dependent. For example, speech recognition systems have a very hard time distinguishing these 
+        two sentences which sound alike: "Recognize speech!" and "Wreck a nice beach!". Only the context can 
+        disambiguate them. In written speech, a sentence like "Time flies like an arrow; fruit flies like a 
+        banana" is funny and surprising because the word "flies" can be a verb or a noun and the word "like" 
+        can be a preposition or a verb with different meanings. This is why it's amazing that recent chatbots 
+        can understand and generate human languages so well, after training on vast amounts of data. </p>
+      
       <note>
       <title>4.5.A.4</title>
       <p>
@@ -985,6 +1134,35 @@ myTests().main()
       </p>
     </note>
     
+    <activity xml:id="compare-chatbots">
+      <statement>
+        <p>
+        Compare an old chatbot that uses a rule-based approach like <url href="https://rubberduckdebugging.com/cyberduck/">cyberduck</url> 
+        or <url href="https://www.cleverbot.com/">cleverbot</url>
+        with a modern chatbot that uses a data-driven machine-learning approach like <url href="https://gemini.google.com/">Gemini</url> or <url href="https://chatgpt.com/">ChatGPT</url>.
+        Ask both bots how to fix an infinite loop or another debugging issue in Python and compare their responses.
+        </p>
+        <ul>
+          <li>Which bot provides a better response?</li>
+          <li>Ask the bots the exact same question again. Are the bots deterministic (providing the exact same answer for the same input)?</li>
+          <li>Ask the bots whether they understand an ambiguous sentence like ""Time flies like an arrow; 
+            fruit flies like a banana".</li>
+          <li>Why do you think rule-based approaches for chatbots are less effective than data-driven approaches?</li>
+          <li>When ChatGPT first launced, it was not connected to the internet and could only answer 
+            questions from training data before 2021. Why do you think this made it less effective than 
+            current models?</li>
+        </ul>
+      </statement>
+      <response/>
+    </activity>
+
+    <p>Machine learning models are improving every day, but they are only as good as the data that they
+      are trained on. There is a saying "Garbage in, garbage out" in computer science, which means that
+      if the training data is poor quality, the model will produce poor quality results. For example,
+      if a model is trained on images of cats that are all sitting, it may not recognize a cat that is 
+      jumping or running.
+    </p>
+
     <note>
       <title>4.5.B.4</title>
       <p>
@@ -996,10 +1174,153 @@ myTests().main()
       </p>
     </note>
   
+
+<activity label="ai-incomplete-training-data-mcq">
+  <statement>
+    <p>
+      A smartphone uses face recognition to unlock its screen. The system works
+      well under normal lighting conditions but sometimes fails when the user
+      wears sunglasses or when the lighting is very poor.
+      Which of the following best explains this behavior?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>AI systems cannot process images that contain objects covering part of a face.</p>
+      </statement>
+      <feedback>
+        <p>
+          AI systems can be trained to recognize faces even when some features
+          are partially covered. However, their accuracy may decrease when
+          they encounter conditions that are not well represented in their
+          training data.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The system's predictions may be affected by input conditions that differ from those represented in its training data.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Machine learning models learn patterns from training data.
+          If the training data does not adequately represent conditions such
+          as poor lighting or sunglasses, the model may have difficulty
+          recognizing faces in those situations.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The system must produce identical results regardless of the conditions in which an image is captured.</p>
+      </statement>
+      <feedback>
+        <p>
+          AI systems do not necessarily produce equally accurate results under
+          all input conditions. Changes in lighting, image quality, and objects
+          covering facial features can affect the system's predictions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The system is necessarily using a deterministic algorithm because it runs on a smartphone.</p>
+      </statement>
+      <feedback>
+        <p>
+          The type of device running an algorithm does not determine whether
+          the algorithm is deterministic or probabilistic. Smartphones can
+          run both rule-based systems and machine learning models.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
+<activity label="old-training-data-mcq">
+  <statement>
+    <p>
+      A company develops a machine learning model to predict whether customers
+      will cancel their subscriptions. The model is trained using historical
+      customer data.
+      After several years, the company changes its subscription plans and
+      pricing. The model's prediction accuracy decreases.
+      Which of the following is the most likely reason?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>The model's training data may no longer accurately represent current customer behavior.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Machine learning models learn patterns from their training
+          data. When conditions change, such as subscription plans and pricing,
+          historical patterns may no longer accurately represent current
+          customer behavior. The model may need updated training data to
+          improve its predictions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model has become deterministic because the subscription plans changed.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changes to subscription plans do not determine whether a model is
+          deterministic or probabilistic. The decrease in accuracy is more
+          likely related to changes in customer behavior that are not
+          represented in the original training data.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model can no longer process numerical data.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing subscription plans and pricing does not prevent a machine
+          learning model from processing numerical data. Instead, the model
+          may have difficulty making accurate predictions because the
+          relationships learned from historical data no longer reflect
+          current conditions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model automatically adjusts its predictions whenever new subscription plans are introduced.</p>
+      </statement>
+      <feedback>
+        <p>
+          Machine learning models do not necessarily update themselves when
+          real-world conditions change. Unless a model is specifically designed
+          and configured to learn from new data, it generally continues to
+          rely on the patterns learned during training.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
 </subsection>
 <subsection xml:id="evaluating-AI-systems">
     <title>Evaluating AI Systems</title>
 
+    <p>Rule-based deterministic systems are very predictable and can be easily evaluated. 
+      Each input will produce the same output, making it straightforward to test and verify the system's 
+      behavior. However, probabilistic data-model driven AI systems may not produce the same output for the 
+      same input since they use random numbers and probabilities to make decisions. 
+      Evaluating these systems is not straight-forward. 
+      Instead of comparing with an expected result, we must establish a set of success 
+      criteria that will accept different responses. 
+    </p>
     <note>
       <title>4.5.A.5</title>
       <p>
@@ -1010,6 +1331,29 @@ myTests().main()
       </p>
     </note>
   
+    <activity xml:id="compare-ai-systems">
+      <statement>
+        <p>Compare a rule-based deterministic AI system <a href="https://www.wolframalpha.com/">Wolfram 
+          Alpha</a> for math with a modern chatbot that uses a probabilistic data model like 
+        <url href="https://gemini.google.com/">Gemini</url> or <url href="https://chatgpt.com/">ChatGPT</url>.
+        Bots like ChatGPT were really bad at math at first, but they have improved a lot with more training 
+        data and better algorithms.
+        Ask both bots how to solve the equation "x + 4 = 2x + 1".
+        <ul>
+          <li>Which bot's answer do you prefer?</li>
+          <li>Ask the bots the exact same question again. Are the bots deterministic (providing the exact 
+            same answer for the same input)?</li>
+          <li>Which bot is easier to evaluate if it is giving the correct responses?</li>
+          <li>Which bot would you trust more in general to provide a correct answer for a math problem?</li>
+        </ul> 
+      </statement>
+      <response/>
+    </activity>
+    
+    <p>As we have seen, some problems are better suited for rule-based systems, while others are more 
+      appropriate for AI models trained on data. Some recent AI systems use hybrid approaches, combining 
+      rule-based logic with machine learning techniques to leverage the strengths of both methods.</p>
+
     <note>
       <title>4.5.B.5</title>
       <p>
@@ -1018,6 +1362,122 @@ myTests().main()
         whether people need a clear explanation of how the result was produced.
       </p>
     </note>
+
+<activity label="rule-based-vs-data-AI-mcq">
+  <statement>
+    <p>
+      A school wants to develop a system that automatically determines whether
+      a student has met graduation requirements. The requirements are clearly
+      defined and consist of a fixed set of rules about credits and required
+      courses. Errors in determining graduation eligibility could have serious consequences for students.
+      Which approach would most likely be appropriate?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>A machine learning model trained on historical graduation records.</p>
+      </statement>
+      <feedback>
+        <p>
+          Machine learning models identify patterns in training data to make
+          predictions. However, when requirements are clearly defined and
+          follow fixed rules, a machine learning model is unnecessary.
+          A rule-based system would be simpler and more predictable.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>A probabilistic algorithm that randomly selects whether students graduate.</p>
+      </statement>
+      <feedback>
+        <p>
+          A probabilistic algorithm makes decisions based on likelihoods or
+          probabilities. Graduation eligibility should be determined by
+          checking whether students satisfy specific requirements, not by
+          making random or probabilistic decisions.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>A rule-based system that checks whether each requirement has been satisfied.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! A rule-based system is appropriate when the requirements
+          are clearly defined and can be evaluated using fixed conditions.
+          The system can check whether the student has earned enough credits
+          and completed all required courses. It is predictable and error-free if the
+          rules are implemented correctly.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>A reinforcement learning system that learns graduation requirements through trial and error.</p>
+      </statement>
+      <feedback>
+        <p>
+          Reinforcement learning involves an agent learning through interactions
+          with an environment and receiving rewards or penalties. This approach
+          is unnecessary because the graduation requirements are already
+          established and do not need to be learned through trial and error.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
+<activity label="matching-ai-approaches">
+  <statement>
+    <p>
+      Match each scenario with the AI approach that would be most appropriate.
+      Choose either a rule-based system or a data-driven AI system.
+    </p>
+  </statement>
+  <feedback>
+    <p>
+      A rule-based system is appropriate when the rules are well-defined and can be applied
+      consistently. A data-driven AI system is appropriate when the problem requires learning
+      from data to make predictions or decisions.
+    </p>
+  </feedback>
+  <cardsort>
+      <match>
+        <premise>
+          A school system checks whether students have earned enough credits
+          and completed all required courses to graduate.
+        </premise>
+         <premise>
+          Determining whether a password meets minimum requirements
+          for length and character types.
+        </premise>
+        <premise>
+          A bank application checks whether a withdrawal exceeds a fixed
+          daily withdrawal limit.
+        </premise>
+        <response>Rule-based system</response>
+      </match>
+      <match>
+        <premise>
+          A photo application identifies objects in photographs, such as
+          dogs, cars, and bicycles.
+        </premise>
+        <premise>
+          An online store recommends products based on customers' previous
+          purchases and reviews.
+        </premise>      
+        <premise>
+          A voice assistant interprets spoken questions and determines
+          what the user is asking.
+        </premise>
+        <response>Data model driven AI system</response>
+      </match>
+    </cardsort>
+</activity>
 
     <note>
       <title>4.5.B.6</title>
@@ -1030,6 +1490,56 @@ myTests().main()
         or the model itself.
       </p>
     </note>
+
+
+<activity label="matching-ai-advantages-disadvantages">
+  <statement>
+    <p>
+      Match each advantage or disadvantage with the AI approach it best describes.
+    </p>
+  </statement>
+  <feedback>
+    <p>
+      A rule-based system is characterized by its reliance on explicitly defined rules, making it easier to 
+      explain decisions. A data-driven AI system, on the other hand, learns from data and can recognize 
+      complex patterns, but may be harder to explain.
+    </p>
+  </feedback>
+    <cardsort>
+      <match>
+     
+        <premise>
+          Can be predictable and consistent when the same rules and inputs
+          are used.
+        </premise>
+        <premise>
+           Requires developers to anticipate possible situations and
+          explicitly define the rules.
+        </premise>
+  
+        <response>Rule-based AI systems</response>
+      </match>
+
+      <match>
+        <premise>
+          Can recognize complex patterns in images, speech, and other
+          types of data.
+        </premise>
+        <premise>
+          Performance depends heavily on the quality and representativeness
+          of its training data.
+        </premise>
+         <premise>
+          May be difficult to explain exactly why a particular prediction
+          was produced.
+        </premise>
+      
+        <response>Data model driven AI systems</response>
+      </match>
+     
+  </cardsort>
+  </activity>
+
   </subsection>
 
   <subsection xml:id="expert-system-project">
