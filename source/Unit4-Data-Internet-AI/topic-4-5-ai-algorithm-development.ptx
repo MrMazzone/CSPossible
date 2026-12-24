@@ -4,20 +4,520 @@
   <time minutes="90" />
   <title>AI Algorithm Development</title>
 
-  <idx>ai-algorithm-development</idx>
+  <idx>AI</idx>
+
   <introduction>
     <p>Quick Links:
-      <xref text="global" ref="deterministic-vs-probabilistic, rule-based-vs-trained-models,
+      <xref text="global" ref="classic, probabilistic, evaluating-AI-systems, expert-system-project,
       LOs-4-5, vocab-4-5"/>
     </p>
     <p>
-      In this topic, we compare deterministic and probabilistic algorithms and evaluate
-      strengths and limitations of rule-based systems and data-trained AI models.
+     In 1997, IBM's Deep Blue supercomputer defeated world chess champion Garry Kasparov in a six-game 
+     chess tournament for the first time! This was a historic milestone in the development of AI. 
+     However, Deep Blue could only play chess and relied on a database of chess knowledge and brute-force 
+     calculations to evaluate millions of possible moves.
+     </p>
+
+      <image source="_static/Unit4images/deepblue.jpg" alt="Deep Blue vs Kasparov" width="50%" />
+
+     <p>Early AI systems were rule-based programs that followed explicit instructions to solve problems. 
+     They were not generally smart, but they could perform specific tasks well, if the rules were carefully 
+     designed. 
+     This is now called classic AI, or good old-fashioned AI (GOFAI), or symbolic AI, or rule-based AI. 
+     </p>
+    
+     <p>In the 2000s, AI has evolved into data-driven machine-learning systems that learn from 
+     data and make predictions or decisions, without built-in explicit rules. Vast amounts of data on the internet and advances in computing power have enabled the development of generative AI systems like ChatGPT, which was released in 2022 and is moving toward AGI (Artificial General Intelligence). These systems can perform a wide range of tasks, but they are not always predictable and can make mistakes.
+   </p>
+   
+    <image source="_static/Unit4images/AI.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="80%" />
+
+     <p>
+     In this topic, we will compare rule-based AI systems and data-trained AI models to understand their strengths 
+     and limitations. We will develop AI algorithms and code using both AI systems, but this topic will mostly focus on classic rule-based AI. The next topic will focus 
+     on machine learning algorithms for data-trained AI systems.
     </p>
   </introduction>
 
-  <subsection xml:id="deterministic-vs-probabilistic">
-    <title>Deterministic and Probabilistic Algorithms</title>
+  <subsection xml:id="classic">
+    <title>Classic Rule-Based AI</title>
+
+    <idx>rule-based AI</idx>
+    <idx>classic AI</idx>
+
+    <p>How can we create an AI that can play tic tac toe? One approach is to use classic 
+      <term>rule-based AI</term> with a set of instructions or rules to follow as its algorithm. 
+      Another way is to use <term>data-driven AI</term> with machine learning algorithms to learn 
+      patterns from data and experience.  </p>
+
+    <image source="_static/Unit4images/ai_tictactoe.png" alt="Tic Tac Toe" width="40%" />
+
+    <note>
+      <title>4.5.B.1</title>
+      <p>
+        AI systems can produce outputs using different approaches, such as rule-based systems and
+        models trained on data. Each approach has different strengths and limitations, so the best
+        choice depends on the task, available data, and the need for transparency.
+      </p>
+    </note>
+
+     <idx><h>unplugged</h><h>tic tac toe AI rules</h></idx>
+
+    <activity label="unplugged-tictactoe">
+      <title>Unplugged Tic Tac Toe</title>
+      <statement>
+        <p>In pairs, play tic tac toe on paper. If you don't have a partner, play against yourself or run the coding activity below to play. Think about what strategies you use to try to win. Then, imagine you are programming a rule-based AI system to play tic-tac-toe.
+        </p>
+
+        <ul>
+          <li>Write a set of 3 or 4 ordered rules for the AI to follow as if statements. For example, "If the opponent has two in a row, block them." Write your rules below.</li>
+          <li>Play several games on paper following your rules exactly. After playing, evaluate your rules. How well did they work? Did you encounter situations where your rules weren't sufficient?
+          </li>
+          <li>What are the advantages of giving a computer explicit rules to follow? What kinds of situations
+            might be difficult to handle with a fixed set of rules?</li>
+            </ul>
+            </statement>
+            <response/>
+            </activity>
+
+    
+      <p><term>Rule-based AI systems</term> have built-in IF-THEN rules that guide their decision-making 
+        process. In the activity above, you created a set of rules for a tic-tac-toe AI that you will add to
+        the code in an activity below. You may have also noticed that some situations were hard to capture in 
+        fixed rules. </p>
+
+        <p>Another example of a rule-based system is a spam filter that uses a set of rules to 
+        determine whether an email is spam or not.  One possible spam rule could be "If the email contains at 
+        least 3 spam keywords like "urgent", "free", "prize", etc., then mark it as spam." 
+        Another indicator of spam is if the email contains a large number of misspelled words. However,
+        recently spammers are using generative AI to generate more convincing spam messages with perfect grammar and
+        spelling. This is an example of how rule-based systems can be challenged by evolving threats. 
+       </p>
+      
+       <note>
+      <title>4.5.B.2</title>
+      <p>
+        <term>Rule-based systems</term> use explicit rules created by people. They are predictable and easier to
+        test, but can struggle with complex real-world situations that are variable, ambiguous, or
+        hard to capture with rules, such as identifying spam messages that change over time.
+        A spam filter that relies only on fixed keyword rules may miss new scams or incorrectly flag
+        legitimate messages because the same words can appear in both spam and non-spam messages.
+      </p>
+    </note>
+
+    <activity label="spam-detection-match">
+  <title>Rule-Based Spam Detection</title>
+  <statement>
+    <p>
+      A software developer creates a simple spam filter using the following rules:
+    </p>
+    <ul>
+      <li>
+        If an email contains at least 3 keywords from this list [ "prize", "urgent", "free", "offer", "win", "hurry", "click here", "congratulations"], classify it as spam.
+      </li>
+    </ul>
+    <p>
+      Drag each email from the left and drop it into
+      the classification that the computer would assign following the rule above exactly. 
+      Note that the computer might not be right!
+      Click the "Check Me" button to see if you are correct.
+    </p>
+  </statement>
+
+  <feedback>
+    <p>
+      Remember that the computer only follows the rule for checking for spam keywords.
+      It does not understand the actual meaning or intent of an email.
+      There can be false positives and false negatives where a legitimate email is classified as spam or a 
+      spam email is classified as not spam.
+    </p>
+  </feedback>
+
+  <cardsort>
+    <match>
+      <premise>
+       <line>Subject: Congratulations! You won a prize!</line>
+        <line>Click here to claim your free prize! Hurry, this offer expires soon!</line>
+      </premise>
+      
+      <premise>
+        <line>Subject: Congratulations!</line>
+        <line>Congratulations on winning the school spelling bee! You win a free book! 
+        Come by the office to claim your prize.</line>
+      </premise>
+      <response>Spam</response>
+    </match>
+
+    <match>
+      <premise>
+        <line>Subject: Your package is ready
+        </line>
+       <line>Your order has shipped. Track your delivery using the
+        link below.</line>
+      </premise>
+     
+      <premise>
+        <line>Subject: Special offer just for you!
+        </line>
+        <line>Earn extra money working from home. No experience needed.
+        Reply to learn more.</line>
+      </premise>
+      <response>Not Spam</response>
+    </match>
+  </cardsort>
+</activity>
+
+ <activity label="spam-detection-reflect">
+  <title>Rule-Based Spam Detection Reflection</title>
+  <statement>
+    <p>
+      After completing the matching exercise above using the following spam filter rule: 
+    </p>
+    <ul>
+      <li>
+        If an email contains at least 3 keywords from this list [ "prize", "urgent", "free", "offer", "win", "hurry", "click here", "congratulations"], classify it as spam.
+      </li>
+    </ul>
+    <p>
+      Reflect on the effectiveness of this rule-based approach to spam detection. 
+      What are its strengths and weaknesses? Which emails were incorrectly classified, and why? How might you improve the spam filter to reduce false positives and false negatives?
+    </p>
+  </statement>
+  <response/>
+    </activity>
+
+    <p>Let's create our own rule-based AI for Tic Tac Toe.</p>
+
+    <idx>tic tac toe project</idx>
+
+    <activity label="tic-tac-toe-rule-based">
+      <title>Tic Tac Toe</title>
+      <statement>
+        <p>Run the following code to play Tic Tac Toe with a simple AI that tries squares 0 through 8 in 
+          order and puts an "O" in the first available square. The code does not yet check for a winner.
+        </p>
+        <p>Add 9 if statements to the <c>check_win()</c> function to check for a win in each row, column, and diagonal. For example, you could check if board positions 0, 1, and 2 are all the same mark (either "X" or "O") to see if the top row has a winner. Test your code. The board list refers to the following positions:
+        </p>
+        <pre>
+ 0 | 1 | 2
+-----------
+ 3 | 4 | 5
+-----------
+ 6 | 7 | 8
+        </pre>
+           
+        <p>
+          Then, add your own rules to the <c>computer_move()</c> function to improve the AI's strategy.
+          For example, you could add a rule to make a move in the center square (<c>board[4]</c>) if it's 
+          empty. Then, you could check for the corner squares.
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+import turtle
+import random
+
+# Set up the screen
+screen = turtle.Screen()
+print("Tic Tac Toe")
+
+# List board keeps track of what is in each square
+board = ["", "", "", "", "", "", "", "", ""]
+
+# Keep track of whether the game is over
+game_over = False
+
+# Create 9 square turtles in 3x3 grid
+squares = [] 
+for row in range(3):
+    for col in range(3):
+        square = turtle.Turtle()
+        square.shape("square")
+        square.penup()
+        square.speed(0)
+        # Position each square
+        x = -150 + col * 50
+        y = 150 - row * 50
+        square.goto(x, y)
+        square.color("green", "white")
+        # Attach a click handler to this square
+        square.onclick(lambda x, y, i=(row * 3 + col): click_square(i))
+        squares.append(square)  # add to list of squares
+
+# Computer chooses an empty square trying square 0 through 8 in order
+# TODO: Add more rules to improve the AI's strategy
+# For example, check if the center square (board[4]) is empty and take it, or check for corners.
+def computer_move():
+    global game_over
+    # Check squares 0 through 8 for an empty square
+    for i in range(9):
+        if board[i] == "":
+           make_move(i, "O")  # Computer move O
+           break
+    # Check for a winner
+    game_over = check_win()
+    
+# Check whether someone has won
+def check_win():
+    global game_over
+    
+    # TODO: Add 9 if statements to check each row, column, diagonal, for ex.
+    # If board[0] == board[1] == board[2] != "" , print the winner and set game_over to True
+
+
+
+    
+    if not game_over and board.count("") == 0:
+        print("It's a tie!")
+        game_over = True
+    if game_over:
+        turtle.done()
+    return game_over
+
+# Handle human mouse clicks
+def click_square(i):
+    global game_over
+    # if square is filled or game_over, exit
+    if game_over or board[i] != "":
+        return
+    # Human plays X
+    make_move(i, "X")
+    # Check for a winner
+    game_over = check_win()
+    if not game_over:
+       # Let the computer play
+       computer_move()
+
+# Display a move on the board
+def make_move(i, mark):
+    board[i] = mark  # save in board
+    square = squares[i]
+    if mark == "X": 
+        square.color("blue")
+    else:
+        square.color("green")
+    square.write(mark, align="center",
+                 font=("Arial", 18, "bold"))
+    square.hideturtle()
+
+# listen for mouse clicks    
+turtle.listen()
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      code = self.getEditorText().replace(" ", "")
+      count = code.count("ifboard[")
+      self.assertLessEqual(8,count, "at least 8 if statements used in check_win()")
+      count = code.count("make_move(")
+      self.assertLessEqual(4,count, "at least 4 make_move calls for better computer_move()")
+      
+myTests().main()
+        </tests>
+    </program>
+    </activity>
+
+    <idx>deterministic algorithm</idx>
+
+    <p>The tic-tac-toe AI above is a simple example of a rule-based system. It follows a set of rules to make 
+      its moves, but it does not learn from experience or adapt to new situations. This is also
+     a <term>deterministic algorithm</term> which means that the same input will always produce the same 
+     output. For example, initially the AI always tries to make the move in square 0 if it's empty, and then moves onto the next square in order.</p>
+     
+
+      <note>
+      <title>4.5.A.2</title>
+      <p>
+        A <term>deterministic algorithm</term>  produces the same output every time it is given the same input,
+        so its behavior is predictable and repeatable.
+      </p>
+    </note>
+
+    <activity label="tic-tac-toe-rule-trace-mcq">
+  <statement>
+    <p>
+      A tic-tac-toe AI uses the following rules in order:
+    </p>
+    <ol>
+      <li>
+        If the center square is empty, place an "O" there.
+      </li>
+      <li>
+        Otherwise, if the top-left corner is empty, place an "O" there.
+      </li>
+      <li>
+        Otherwise, place an "O" in the first available square,
+        checking positions 0 through 8 in order.
+      </li>
+    </ol>
+    <p>
+      The current board is shown below, where X represents the human
+      player and O represents the computer and numbers represent the numbers for the empty squares
+      and it's O's turn:
+    </p>
+    <pre>
+  X | O | 
+ -----------
+    | O | 
+ -----------
+  X |   | X
+    </pre>
+    <p>
+      Which square will the computer (O) select for its next move?
+    </p>
+  </statement>
+
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>The bottom-middle square (position 7).</p>
+      </statement>
+      <feedback>
+        <p>
+          Position 7 is available, and would lead to a win, but the computer checks positions
+          in order and will select position 2 first.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The top-right square (position 2).</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The center square (position 4) is occupied, so the
+          first rule does not apply. The top-left corner (position 0)
+          is also occupied, so the second rule does not apply.
+          The computer then checks positions 0 through 8 in order.
+          Position 0 and position 1 are occupied, so it selects
+          position 2, the first available square.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The middle-left square (position 3).</p>
+      </statement>
+      <feedback>
+        <p>
+          Position 3 is available, and would block the other player's win, but position 2 is also available
+          and comes earlier when checking squares in order.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The center square (position 4).</p>
+      </statement>
+      <feedback>
+        <p>
+          The center square is already occupied by O, so the computer
+          cannot place another mark there.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+    <p>There is a deterministic algorithm called Minimax, which builds a tree of all possible moves and their
+      outcomes in a turn-based deterministic game like Tic Tac Toe or Chess and evaluates each path to 
+      determine the best move. The computer can easily explore all possible moves to find the best move in Tic 
+      Tac Toe because the number of possible moves is small. Implementing minimax for tic tac toe could be a 
+      great AP Create AI project! 
+      Games like Go or chess are much harder because they have a much
+      larger number of possible moves. In these games, the computer can only explore a limited number of 
+      moves because a full search would be too slow, and 
+      must use heuristics or <term>best guesses</term> (that are most likely 
+      to be correct) to evaluate which moves are likely to lead to a win.
+    </p>
+    <p>Try the following <url href="https://minimax-visualizer.vercel.app/">Tic Tac Toe Minimax visualizer</url>
+    Slide the speed bar to the right, and make 2 moves to then see the AI explore all possible moves. 
+    For example, the following image shows the 3 possible moves for X where the left most move leads to a win along the diagonal. </p>
+    <image source="_static/Unit4images/xwins.png" alt="Minimax 3 X moves" width="60%" />
+  
+
+<activity label="rules-deterministic-mcq">
+  <statement>
+    <p>
+      Credit card companies monitor shopping transactions that seem suspicious in case your credit card number 
+      has been stolen. One fraud detection software uses a set of rules to determine whether a transaction is 
+      classified as suspicious or not. An example rule is: IF an order
+      exceeds a certain amount and comes from an unfamiliar location, THEN flag it as suspicious.
+      Which TWO statements best describe this AI system?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>It is a data-driven AI system because it analyzes shopping transactions.</p>
+      </statement>
+      <feedback>
+        <p>
+          Data-driven AI systems learn patterns from data. This system does not
+          learn from examples; it follows rules explicitly created by a programmer.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>It is a rule-based AI system because it follows explicit instructions created by a programmer.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Rule-based AI systems use explicit IF-THEN rules to guide
+          their decisions. In this example, the system checks specific
+          transaction conditions and follows a rule to classify a transaction as suspicious or not.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>It is a deterministic algorithm because the same transaction will always produce the same classification.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! A deterministic algorithm produces the same output whenever
+          it receives the same input. Since this system follows fixed rules,
+          the same transaction will always produce the same classification.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>It is a generative AI system because it generates classifications.</p>
+      </statement>
+      <feedback>
+        <p>
+          Generative AI systems generate new content, such as text or images.
+          This system only classifies transactions as suspicious or not suspicious based on
+          predefined rules.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+    
+    </subsection>
+
+
+<subsection xml:id="probabilistic">
+    <title>Probabilistic Data-Driven AI</title>
+ 
+    <idx>probabilistic algorithm</idx>
+    <idx><h>AI</h><h>data-driven</h></idx>
+    <idx><h>AI</h><h>model-driven</h></idx>
+
+     <p>Most of the code we have written so far is deterministic, in that the same input will always produce 
+      the same output. But games are often more fun if they have some element of unpredictability which
+      can be added with random moves. <term>Probabilistic algorithms</term> make decisions based on
+      probabilities or random numbers, instead of following a fixed set of rules. For example, a probabilistic 
+      tic-tac-toe AI might choose its next move randomly or make a <term>best-guess</term> for the best move  
+      using probabilities or the likelihood of that move leading to a win learned, 
+      rather than always trying squares in a fixed order. This can make the AI's behavior less predictable and 
+      more challenging for human players.
+    </p>
 
     <note>
       <title>4.5.A.1</title>
@@ -31,71 +531,252 @@
       </p>
     </note>
 
-    <note>
-      <title>4.5.A.2</title>
-      <p>
-        A deterministic algorithm produces the same output every time it is given the same input,
-        so its behavior is predictable and repeatable.
-      </p>
-    </note>
+<idx>confidence score</idx>
+<idx>decision threshold</idx>
 
     <note>
       <title>4.5.A.3</title>
       <p>
-        A probabilistic algorithm makes decisions based on likelihoods rather than fixed rules.
-        Because it models uncertainty, it may produce outputs that include a confidence score or
+        A <term>probabilistic algorithm</term> makes decisions based on likelihoods rather than fixed rules.
+        Because it models uncertainty, it may produce outputs that include a <term>confidence score</term> or
         probability estimate. For a given input, the system will often produce the same result when
-        the model and decision threshold stay the same, but the outcome can change if the threshold
+        the model and <term>decision threshold</term> stay the same, but the outcome can change if the threshold
         is adjusted or the model is updated.
       </p>
     </note>
 
-    <note>
-      <title>4.5.A.4</title>
-      <p>
-        Probabilistic algorithms are often used for problems where inputs are incomplete, variable,
-        or ambiguous and there is no single clear rule-based solution, such as recognizing objects
-        in images, interpreting speech, filtering spam, or generating text. Because these systems
-        make best-guess decisions, programmers evaluate them by testing performance across many
-        examples and checking how often outputs are accurate, useful, and reliable for the intended context.
-      </p>
-    </note>
 
-    <note>
-      <title>4.5.A.5</title>
-      <p>
-        Testing deterministic and probabilistic algorithms requires different approaches.
-        Deterministic algorithms can be checked with fixed expected outputs, while probabilistic
-        algorithms are evaluated by testing performance across many examples and checking whether
-        outputs meet success criteria for the intended context.
-      </p>
-    </note>
-  </subsection>
+<activity label="decision-threshold-mcq">
+  <statement>
+    <p>
+      A spam detection system uses a probabilistic machine learning model to determine whether an email is spam.
+      For each email, it produces a confidence score between 0 and 1.
+      The system classifies an email as spam if its confidence score is at least 0.8.
+      An email receives a confidence score of 0.75.
+      Which of the following describes what happens if the decision threshold is changed to 0.7?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>The email is now classified as spam.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! The email has a confidence score of 0.75, which is greater than
+          or equal to the new threshold of 0.7. Therefore, the system classifies
+          it as spam.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The email is now classified as legitimate because the threshold decreased.</p>
+      </statement>
+      <feedback>
+        <p>
+          Lowering the threshold makes it easier for an email to be classified
+          as spam, not legitimate. Since 0.75 is greater than 0.7, the email
+          is classified as spam.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model must be retrained before the email can be classified.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing a decision threshold does not require retraining the model.
+          The existing confidence score can simply be compared against the new
+          threshold to determine the classification.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The confidence score automatically increases to 0.8.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing the decision threshold does not change the confidence score.
+          The score remains 0.75, but the lower threshold changes how the
+          system interprets that score.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
 
-  <subsection xml:id="rule-based-vs-trained-models">
-    <title>Rule-Based Systems vs. Trained AI Models</title>
+    <p>Python has a <c>random.choices(list, weights, k=number_of_choices)</c> function that allows you to 
+      select elements from a list based on their weights (probabilities). 
+      It will use the weights to choose k elements and return them in a list. 
+      Try the following code to see how it works.</p>
 
-    <note>
-      <title>4.5.B.1</title>
-      <p>
-        AI systems can produce outputs using different approaches, such as rule-based systems and
-        models trained on data. Each approach has different strengths and limitations, so the best
-        choice depends on the task, available data, and the need for transparency.
-      </p>
-    </note>
+    <activity label="random-choices">
+      <title>Random Choices</title>
+      <statement>
+        <p>Run the following code a couple times to see how the <c>random.choices()</c> function works
+          to choose 4 fruits from a list based on their weights (probabilities). The weights list
+          is parallel to the fruits list. The higher the weight, the 
+          more likely that fruit will be chosen (for example 5 for apples below). This could reflect how much 
+          of that fruit is available or how much you like that fruit. 
+          Change the weights so that bananas are 3 times more likely to be chosen than other fruits.
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+import random
 
-    <note>
-      <title>4.5.B.2</title>
-      <p>
-        Rule-based systems use explicit rules created by people. They are predictable and easier to
-        test, but can struggle with complex real-world situations that are variable, ambiguous, or
-        hard to capture with rules, such as identifying spam messages that change over time.
-        A spam filter that relies only on fixed keyword rules may miss new scams or incorrectly flag
-        legitimate messages because the same words can appear in both spam and non-spam messages.
-      </p>
-    </note>
+fruits = ["apple", "banana", "pineapple","mango"]
+# TODO: Make bananas 3 times more likely to be chosen than other fruits
+weights = [5, 1, 1, 1]  
+chosen_fruits = random.choices(fruits, weights, k=4)
+print(chosen_fruits)
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
 
-    <note>
+class myTests(TestCaseGui):
+  def testOne(self):     
+      self.assertIn("[1,3,1,1]", self.getEditorText().replace(" ", ""), "Bananas should have a weight of 3 and other fruits 1.")        
+      self.assertIn("banana", self.getOutput(), "Bananas should be chosen more often than other fruits.")
+
+myTests().main()
+      </tests>
+      </program>
+      </activity>
+
+    <p>Try the following Tic Tac Toe code where the AI makes decisions based on probabilities. 
+      Initially, all board squares have equal probability or <term>confidence score</term> of being chosen, but you can change the 
+      probabilities to make the AI more likely to choose certain squares. For example, you could increase the 
+      probability of choosing the center square or corner squares. This will make the AI's behavior less 
+      predictable and more challenging for human players.
+    </p>
+   
+    <activity label="tic-tac-toe-probabilities">
+      <title>Tic Tac Toe with Probabilities</title>
+      <statement>
+        <p>Run the following code to play Tic Tac Toe with a simple AI that uses a probabilities
+          table to choose its next move. You can copy your check_win() function from the previous activity to 
+          check for a winner. 
+        </p>
+        <p>
+          Then, change the weights table in the <c>computer_move()</c> function to improve the AI's strategy. 
+          Make the center position have weight 5 and the corner squares have weight 3.  
+          Test your code and see how the AI's behavior changes with different probabilities.
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+import turtle
+import random
+
+# Set up the screen
+screen = turtle.Screen()
+print("Tic Tac Toe")
+
+# List board keeps track of what is in each square
+board = ["", "", "", "", "", "", "", "", ""]
+
+# Keep track of whether the game is over
+game_over = False
+
+# Create 9 square turtles in 3x3 grid
+squares = [] 
+for row in range(3):
+    for col in range(3):
+        square = turtle.Turtle()
+        square.shape("square")
+        square.penup()
+        square.speed(0)
+        # Position each square
+        x = -150 + col * 50
+        y = 150 - row * 50
+        square.goto(x, y)
+        square.color("green", "white")
+        # Attach a click handler to this square
+        square.onclick(lambda x, y, i=(row * 3 + col): click_square(i))
+        squares.append(square)  # add to list of squares
+
+# Computer chooses an empty square trying square 0 through 8 in order
+# TODO: Add more rules to improve the AI's strategy
+# For example, check if the center square (board[4]) is empty and take it, or check for corners.
+def computer_move():
+    global game_over
+    # TODO: Adjust the weights to make the AI more strategic
+    weights = [
+        1, 1, 1,
+        1, 1, 1,
+        1, 1, 1
+    ]
+    choice = random.choices(range(9), weights, k=1)
+    i = choice[0] # get the first element of the choice list
+    # Keep choosing until an empty square is found
+    while board[i] != "":
+        choice = random.choices(range(9), weights, k=1)
+        i = choice[0]
+    make_move(i, "O")  # Computer move O
+    # Check for a winner
+    game_over = check_win()
+    
+# Check whether someone has won
+def check_win():
+    global game_over
+    
+    # You can copy your check_win() function from the previous activity to check for a winner
+    
+    if not game_over and board.count("") == 0:
+        print("It's a tie!")
+        game_over = True
+    if game_over:
+        turtle.done()
+    return game_over
+
+# Handle human mouse clicks
+def click_square(i):
+    global game_over
+    # if square is filled or game_over, exit
+    if game_over or board[i] != "":
+        return
+    # Human plays X
+    make_move(i, "X")
+    # Check for a winner
+    game_over = check_win()
+    if not game_over:
+       # Let the computer play
+       computer_move()
+
+# Display a move on the board
+def make_move(i, mark):
+    board[i] = mark  # save in board
+    square = squares[i]
+    if mark == "X": 
+        square.color("blue")
+    else:
+        square.color("green")
+    square.write(mark, align="center",
+                 font=("Arial", 18, "bold"))
+    square.hideturtle()
+
+# listen for mouse clicks    
+turtle.listen()
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      self.assertIn("1,5,1,", self.getEditorText().replace(" ", ""), "Make the center square have weight 5") 
+      self.assertIn("3,1,3,", self.getEditorText().replace(" ", ""), "Make the corner squares have weight 3")
+
+myTests().main()
+        </tests>
+    </program>
+    </activity>
+
+  
+      <note>
       <title>4.5.B.3</title>
       <p>
         Some AI models use mathematical relationships to estimate likelihoods and make a best guess
@@ -104,6 +785,402 @@
         model might estimate the chance of rain based on pressure, humidity, and past patterns.
       </p>
     </note>
+
+
+<activity label="probabilistic-model-uncertainty-mcq">
+  <statement>
+    <p>
+      A weather forecasting model predicts the probability of rain using
+      temperature, humidity, air pressure, and historical weather patterns.
+      Which of the following best explains why the model might produce an
+      inaccurate prediction? In other words, why does it sometimes rain even
+      when the weather forecast said it wouldn't?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>Probabilistic models always produce different predictions for the same input.</p>
+      </statement>
+      <feedback>
+        <p>
+          Probabilistic models do not necessarily produce different predictions
+          for the same input. When the model and its settings remain unchanged,
+          it may consistently produce the same prediction. However, the
+          prediction can still be inaccurate.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The model is based on historical patterns that may not exactly match the current 
+          weather conditions.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Probabilistic models use mathematical relationships and
+          patterns to estimate likely outcomes. If their assumptions or
+          historical patterns do not accurately represent current conditions,
+          their predictions may be incorrect.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model cannot make predictions when some historical data is available.</p>
+      </statement>
+      <feedback>
+        <p>
+          Historical data is commonly used to help probabilistic models identify
+          patterns and estimate likelihoods. Having historical data does not
+          prevent a model from making predictions, although the quality and
+          relevance of that data can affect accuracy.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model uses mathematical relationships instead of fixed rules.</p>
+      </statement>
+      <feedback>
+        <p>
+          Using mathematical relationships rather than fixed rules is a
+          characteristic of many probabilistic models, not necessarily a
+          reason for inaccurate predictions. Accuracy depends on how well
+          the model's assumptions and relationships represent the real world.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+<idx><h>AI</h><h>reinforcement learning</h></idx>
+
+    <p><term>Reinforcement Learning (RL)</term> is a type of machine learning where an agent learns to make
+     decisions by interacting with an environment and receiving rewards or penalties for its actions, for 
+    example winning or losing a game. In Tic Tac Toe, we can run a learning algorithm where the 
+    AI agent plays thousands of games against itself to build a table or dictionary of optimal moves given a 
+    certain board. It will look something like this, where if it sees a board with a certain configuration 
+    like "--XX-XOO" and it's O's turn, choosing square 0 at 0.865 positive value has a higher likelihood of 
+    leading to a win. 
+    </p>
+    <pre>
+qtable = {
+    ('--XX--XOO', 5): -0.93,
+    ('--XX--XOO', 0): 0.865,
+    ('--OX----X', 1): 0.851,
+    ('--------X', 6): -0.082,
+    ('--XO--OXX', 0): 1.0,
+    ('-----OXX-', 8): 0.833,
+    ...
+}
+      </pre>
+    
+      <image source="_static/Unit4images/reinforcement-learning.webp" alt="reinforcement learning agent actions environment rewards" width="75%" />
+
+      <activity label="tic-tac-toe-reinforcement-learning">
+        <title>Reinforcement Learning Demo</title>
+        <statement>
+          <p>
+    Try this <url href="https://tic-tac-toe-with-reinforcement-lear.vercel.app/">Tic Tac Toe with Reinforcement Learning demo</url>. </p>
+    <ol>
+      <li>Click on "Show Q-Values" under "New Game" to see the learned probabilities in each square. They will be 0.0 before training. Click on "New Game" and play a game with the untrained AI which does random moves. Was it easy to win?</li>
+      <li>Now click on "Train 1K" to train the AI to play 1,000 games against itself. Click on "New Game". 
+        Now, you'll see probabilities (q-values) for each square. Which square has the highest likelihood of 
+        winning according to its q-value? Play a game to see if the AI has improved. Was it harder to win?  
+      </li>
+      <li>Click "Train 10K" to train the AI to play 10,000 games against itself. Click on "New Game" and play 
+        a game to see if the AI has improved further. Does the AI perform better than before? Why do you think 
+        more training leads to better performance? </li>
+        <li>Click "Train 25K" to train the AI to play 25,000 games against itself. Click on "New Game" and 
+          play a game. Do you notice any difference? Do you think there is a limit to how much the AI can 
+          improve or will more data always lead to better performance? </li>
+          <li>Reinforcement learning can also be used to train an AI agent to solve a maze problem or 
+            reach a goal avoiding obstacles. Try this 
+            <url href="https://awjuliani.github.io/web-rl-playground/">Reinforcement Learning Playground</url> 
+            and click on "Start Learning" to watch the AI agent try different moves until it learns the best 
+            path to reach the goal. How could reinforcement learning be used to train a real robot?
+          </li>
+    </ol>
+    </statement>
+    <response/>
+    </activity>
+
+
+    <p>Now, let's try this in our own tic tac toe program below. The AI in this tic tac toe game has already 
+      been trained using this <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/pycode/qlearn-tictactoe.py">qlearn-tictactoe.py code</url>
+       to generate a <url href="https://github.com/bhoffman0/CSPossible/blob/main/assets/_static/pycode/qtable.py">qtable of 
+       probabilities</url> for each square based on the board configuration. The AI will use this qtable to make its moves.
+   </p>
+
+     <activity label="tic-tac-toe-qlearning">
+      <title>Tic Tac Toe with Reinforcement Learning QTable</title>
+      <statement>
+        <p>Run the following code to play Tic Tac Toe with an AI that uses a qtable of probabilities
+          that it learned through reinforcement learning. Now the AI is too tough to beat! Let's add an easy 
+          mode to make it more fun for the player. In computer_move(), the computer chooses the position with the highest 
+          score in the qtable. Change the code so that the computer occasionally makes mistakes 30% of the 
+          time and chooses a random board position from 0 to 8 instead of using the qtable. You will need to 
+          check if <c>random.randint(1, 100)</c> is less than or equal to 30 to do 30% of the time, and you 
+          will need <c>random.randint(0, 8)</c> to choose a random board position 0 to 8. You should use the qtable the rest of the time. Test your code and see if it is easier to win.         
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+<preamble visible="no">
+def check_win():
+    global game_over
+    
+    for i in range(3):
+        # Check rows
+        if board[i*3] == board[i*3 + 1] == board[i*3 + 2] != "":
+            print(f"{board[i*3]} wins!")
+            game_over = True
+            return game_over
+        # Check columns
+        if board[i] == board[i + 3] == board[i + 6] != "":
+            print(f"{board[i]} wins!")
+            game_over = True
+            return game_over
+    # Check diagonals
+    if board[0] == board[4] == board[8] != "":
+        print(f"{board[0]} wins!")
+        game_over = True
+        return game_over
+    if board[2] == board[4] == board[6] != "":
+        print(f"{board[2]} wins!")
+        game_over = True
+        return game_over
+
+    if board.count("") == 0:
+        print("It's a tie!")
+        game_over = True
+    if game_over:
+        turtle.done()
+    return game_over
+
+qtable = {
+ ('----XXXOO', 2): -0.986,  ('-----XXO-', 4): -0.01,  ('--------X', 6): 0.79,  ('---X-X-O-', 4): 0.666,  ('-------X-', 0): 0.78,  ('--O---X-X', 7): 0.222,  ('--XO--OXX', 0): 1.0,  ('------OXX', 4): 0.895,  ('---X-XOOX', 4): -0.397,  ('-----XX-O', 0): 0.818,  ('----X--XO', 1): 0.009, 
+ ('----XXO--', 3): 0.871,  ('--O-XXX-O', 3): 0.113,  ('--O--XX--', 0): 0.899,  ('-----OXX-', 8): 0.877,  ('--XO----X', 5): -0.176,  ('--O-XXXO-', 3): 0.45,  ('-OOXOXX-X', 0): 1.0,  ('--XXOX-O-', 1): 1.0,  ('---XOX---', 6): 0.862,  ('--OXOXXOX', 1): 1.0, 
+ ('----OXXOX', 1): 1.0,  ('----O-X-X', 7): -0.093,  ('----X----', 6): 0.271,  ('--OXOXX--', 0): 0.899,  ('----OXX--', 7): 0.732,  ('--XXX-O-O', 7): 1.0,  ('--OX----X', 0): 0.871,  ('--X---X-O', 4): 0.891,  ('--OXXOOXX', 0): -1.0,  ('--OXXO--X', 0): 0.889, 
+ ('---O-XX--', 8): -0.213,  ('-XXXO-XOO', 0): 1.0,  ('--XXO-X-O', 0): 1.0,  ('-----XO-X', 2): 0.84,  ('--OXX--OX', 0): -0.972,  ('----X--OX', 0): 0.319,  ('--XX-XO-O', 7): 1.0,  ('O-O--XX-X', 1): 1.0,  ('--XOX-O-X', 0): 1.0,  ('----X-O-X', 0): 0.552, 
+ ('--XOOXXXO', 0): 1.0,  ('----OXXXO', 0): 1.0,  ('----OX-X-', 8): 0.891,  ('--XX--OOX', 5): -0.449,  ('--OXOX-X-', 6): 1.0,  ('----O--XX', 6): 0.893,  ('--XXOOXOX', 1): 1.0,  ('--X-O-XOX', 1): 1.0,  ('--OX-O-XX', 6): -0.134,  ('---O-X-X-', 0): 0.468, 
+ ('-OOXOX-XX', 6): 1.0,  ('--XXOOXXO', 0): 1.0,  ('--X-O-XXO', 0): 1.0,  ('---OXX---', 2): 0.784,  ('OOXXO-X-X', 7): 1.0,  ('O-XX-XOXO', 4): 1.0,  ('--OX-XX-O', 0): -0.999,  ('--O-OXX-X', 7): 0.782,  ('---OXXOX-', 0): 1.0,  ('----OXOXX', 2): 1.0, 
+ ('-X-X-XO-O', 7): 1.0,  ('--OX---X-', 0): 0.82,  ('-OXXO-OXX', 5): 0.499,  ('O-XX-OXXO', 4): 1.0,  ('-XOX--O-X', 4): 1.0,  ('-----OX-X', 7): 0.671,  ('--OXO--XX', 6): 1.0,  ('-X-XOXOOX', 2): 1.0,  ('-OXXOOX-X', 7): 1.0,  ('--XXOO--X', 1): 0.598, 
+ ('--OXO-XX-', 0): -0.978,  ('-OOXXO-XX', 0): 1.0,  ('-XOX-OOXX', 4): 1.0,  ('--XX-O-XO', 6): 0.004,  ('--XXO-O-X', 5): 0.282,  ('-O-X-X-OX', 4): 1.0,  ('-OXX-OOXX', 4): 0.499,  ('--XO-X-XO', 4): 0.869,  ('---O-X--X', 2): 0.745,  ('-OOX-XXXO', 0): 1.0, 
+ ('--XO-XOX-', 0): 1.0,  ('-OXXOXX-O', 7): 1.0,  ('---XOX-OX', 1): 1.0,  ('-OXXOX-XO', 0): 1.0,  ('O-X---XXO', 4): 1.0,  ('--O-OXXX-', 8): 0.196,  ('---XOX-XO', 0): 1.0,  ('--OOXX-X-', 1): 0.712,  ('--OX--XXO', 5): 1.0,  ('--O---XX-', 8): 0.273, 
+ ('O-XXX-OXO', 1): -0.992,  ('--XX--OXO', 4): 0.879,  ('--XO-XXO-', 1): -0.941,  ('-XOXOOX-X', 7): -1.0,  ('--XXOO-X-', 6): 0.45,  ('---O-XOXX', 0): 1.0,  ('-----XOX-', 0): 0.45,  ('--XXO--OX', 1): 1.0,  ('-OOXOXXX-', 0): 1.0,  ('--XOOX-X-', 8): 0.612, 
+ ('---X-X--O', 4): 0.832,  ('--O--XOXX', 4): 1.0,  ('-XOX--X-O', 5): 1.0,  ('----XO-X-', 1): -0.221,  ('---OXXO-X', 0): 1.0,  ('O-XXO-XOX', 1): 1.0,  ('-OOX-X-X-', 0): 1.0,  ('--OOXX--X', 0): 0.899,  ('--OX-XXO-', 0): -0.996,  ('--OXX-X-O', 5): 1.0, 
+ ('--XX-XOO-', 8): 1.0,  ('--XX-X-OO', 6): 1.0,  ('-XOX-OXOX', 0): 0.499,  ('--XX-OO-X', 0): 0.45,  ('-OOOXXXX-', 0): 1.0,  ('--OOXXX--', 8): 0.45,  ('--OX-X-XO', 4): 0.899,  ('--XXX--OO', 6): 1.0,  ('--XO---X-', 4): 0.899,  ('---OXX-XO', 1): 0.427, 
+ ('----XOX--', 2): 0.594,  ('--XXOOOXX', 1): 0.499,  ('--OOXXXXO', 1): 0.499,  ('--O-X-XXO', 5): 1.0,  ('-XOXO-XXO', 5): 1.0,  ('--OXOX--X', 6): 1.0,  ('--XXO-OX-', 5): 0.45,  ('--XO--XOX', 4): -1.0,  ('------XOX', 1): 0.672,  ('--OOX-XX-', 0): -1.0, 
+ ('--O-X-X--', 8): 0.569,  ('-OXX-OXXO', 0): -1.0,  ('-OXX---XO', 4): 0.77,  ('--XOOXX--', 8): 0.636,  ('--O-X-OXX', 3): -1.0,  ('O-O-X-X-X', 1): 1.0,  ('-O-OXXXXO', 2): 0.499,  ('-O-XOXOXX', 2): 1.0,  ('--XXXO-O-', 6): 0.656,  ('-O-X-XO-X', 4): 0.01, 
+ ('--OXX-O-X', 5): -0.996,  ('--O-XOXX-', 8): 1.0,  ('--XX--XOO', 4): -0.985,  ('---XOXO-X', 2): 1.0,  ('--XOO--XX', 5): 1.0,  ('-XOXO-XOX', 0): 0.499,  ('--XXO--XO', 0): 1.0,  ('--OO-XX-X', 7): -0.225,  ('--XOXO-X-', 0): -0.992,  ('-----O-XX', 6): 0.708, 
+ ('--X---XO-', 4): 0.893,  ('--XO-OXX-', 4): 1.0,  ('OOXX-OX-X', 7): -1.0,  ('OOXX--OXX', 5): 0.499,  ('--XX-OOX-', 1): 0.45,  ('--XX-OXO-', 4): -0.929,  ('----XOOXX', 0): -0.877,  ('--XOXOOXX', 0): 1.0,  ('--O--XXOX', 0): 0.871,  ('--XXOXXOO', 0): 1.0, 
+ ('O-XXO-OXX', 5): 0.499,  ('--XO-XX-O', 4): -0.291,  ('O-OXOXX-X', 1): 1.0,  ('--O-X-XOX', 0): 0.672,  ('--XOX--XO', 0): -0.046,  ('--XXOXOXO', 0): 1.0,  ('O-X---XOX', 4): -0.819,  ('O-O-XXXXO', 1): 1.0,  ('--OX--OXX', 4): 1.0,  ('--OXO-X-X', 0): -0.989, 
+ ('O-XO-XXXO', 4): 1.0,  ('---O-XXXO', 0): 0.637,  ('-OOOXXX-X', 0): 1.0,  ('--X-OOXX-', 3): 1.0,  ('O-O-XXXOX', 1): 1.0,  ('O-XX-OXOX', 4): 0.499,  ('O-XXXOO-X', 7): 0.499,  ('O-OOXXX-X', 1): 1.0,  ('O-XXOOX-X', 7): 0.499,  ('O-XX--O-X', 5): 0.45, 
+ ('-OXXOXOX-', 8): 0.499,  ('--X--OXXO', 4): 0.893,  ('--OX-XO-X', 4): 1.0,  ('--XO-O-XX', 4): 1.0,  ('-O-XOX-X-', 2): 0.899,  ('O-XX-OOXX', 4): 0.499,  ('---OOXXX-', 8): 0.885,  ('-OOX-XXOX', 0): 1.0,  ('----XOXOX', 2): -0.996,  ('--XOXXOXO', 0): 1.0, 
+ ('OOXX--XOX', 4): 1.0,  ('--XO-OX-X', 4): 1.0,  ('-OXXOO-XX', 6): 0.499,  ('O-OX-XOXX', 4): 1.0,  ('-OXX-XOXO', 4): 0.499,  ('-OXXX-OXO', 5): 0.499,  ('--OXXO-X-', 8): 1.0,  ('--XO--XXO', 4): 0.895,  ('---OXOX-X', 2): -0.5,  ('--OOXXOXX', 0): 1.0, 
+ ('--XXXOOXO', 1): 0.499,  ('--OXX-OX-', 1): -0.972,  ('--XX-OX-O', 1): -0.982,  ('--O--XXXO', 3): 0.45,  ('-OXXXO-XO', 6): 0.499,  ('-OXX-O-X-', 6): 0.45,  ('--OX-OX-X', 7): -0.998,  ('---OXXX-O', 2): 0.45,  ('--OX--XOX', 0): 0.661,  ('-OXXXO-OX', 0): -0.996, 
+ ('-OXX---OX', 4): 1.0,  ('--OXXOX--', 8): 1.0,  ('-XOXOXX-O', 0): 1.0,  ('-----X-XO', 4): 0.588,  ('-OOXX-XXO', 5): 1.0,  ('-OXXO-XXO', 0): 1.0,  ('--OX-X-OX', 4): 0.899,  ('--XOO-X-X', 5): 1.0,  ('-OXX--O-X', 5): -0.225,  ('--OX-OXX-', 8): 1.0, 
+ ('--X-O-X--', 5): 0.899,  ('O-X-O-X-X', 7): -0.044,  ('-XOX-XOXO', 4): 0.938,  ('---X-XOXO', 4): 0.674,  ('--XOO-XX-', 5): 1.0,  ('-XOXX-OOX', 5): -1.0,  ('--OOX-X-X', 5): -1.0,  ('O-OX-XXOX', 1): 1.0,  ('---O-XXOX', 2): 0.092,  ('----XOXXO', 2): 1.0, 
+ ('----XXOOX', 2): -0.75,  ('-XOXX-XOO', 5): 1.0,  ('-OXO-XXXO', 4): 0.499,  ('-O-O-XXX-', 8): 0.113,  ('---OXXXO-', 2): 0.45,  ('-OXXOOXX-', 0): -0.992,  ('--OO-X-XX', 6): 0.857,  ('--XXXOOOX', 0): 0.499,  ('--XOX-OX-', 0): 1.0,  ('--X--OXOX', 4): 0.899, 
+ ('--OX-XOX-', 4): 1.0,  ('--O-XOX-X', 7): -0.994,  ('--OXOXXXO', 0): 1.0,  ('-OXXXOOX-', 8): 0.499,  ('-OXXXOO-X', 0): 0.499,  ('-O-OXXOXX', 0): 1.0,  ('O-XO--X-X', 1): -0.75,  ('--OXX--XO', 5): 1.0,  ('X-X-OOXOX', 1): 1.0,  ('-OXXX-OOX', 5): -0.984, 
+ ('---OOX-XX', 2): -0.465,  ('-OOXXOXX-', 8): 1.0,  ('-O-OXX-X-', 2): 0.667,  ('--OO-XXX-', 8): 0.45,  ('----XXOXO', 3): -0.524,  ('--OOXXXOX', 0): 0.499,  ('---OXX-OX', 0): -0.948,  ('--XOXO--X', 0): -0.228,  ('-XOX-XXOO', 4): -1.0,  ('-OOXX-XOX', 0): 1.0, 
+ ('--XX-O-OX', 4): 0.856,  ('---OOXX-X', 2): -0.988,  ('-OOX---XX', 0): 1.0,  ('-OXX--X-O', 4): -0.046,  ('-O-O-X-XX', 4): -0.984,  ('O-O-XXOXX', 1): 1.0,  ('-OOX-XOXX', 0): 1.0,  ('-X-XOXOXO', 2): 1.0,  ('-O-O-XX-X', 0): -0.866,  ('O-XX-XXOO', 4): 0.984, 
+ ('--XOXX-O-', 6): -0.941,  ('-O-X-X-XO', 4): 0.647,  ('--OOX--XX', 0): -0.5,  ('-OOX--X-X', 0): 1.0,  ('-OOXX-OXX', 0): 1.0,  ('-OXO--X-X', 4): -0.5,  ('-OOXXOX-X', 0): 0.999,  ('--OXXOXOX', 0): 0.499,  ('O-XXX-OOX', 5): 0.499,  ('-OXX-XXOO', 4): 0.998, 
+ ('--XOX--OX', 0): -0.75,  ('X-XO-OXOX', 4): 0.992,  ('-OXOOXXX-', 8): 0.484,  ('-O-OXXXOX', 2): -0.969,  ('-XXX-OXOO', 4): -0.5,  ('--O-XXOX-', 0): -0.998,  ('---OXO-XX', 1): -0.5,  ('-OXX-OXOX', 4): 1.0, }
+</preamble>
+        <code>
+# qtable and check_winner() are included but hidden in this program
+import turtle
+import random
+
+# Set up the screen
+screen = turtle.Screen()
+print("Tic Tac Toe")
+
+# List board keeps track of what is in each square
+board = ["", "", "", "", "", "", "", "", ""]
+
+# Keep track of whether the game is over
+game_over = False
+
+# Create 9 square turtles in 3x3 grid
+squares = [] 
+for row in range(3):
+    for col in range(3):
+        square = turtle.Turtle()
+        square.shape("square")
+        square.penup()
+        square.speed(0)
+        # Position each square
+        x = -150 + col * 50
+        y = 150 - row * 50
+        square.goto(x, y)
+        square.color("green", "white")
+        # Attach a click handler to this square
+        square.onclick(lambda x, y, i=(row * 3 + col): click_square(i))
+        squares.append(square)  # add to list of squares
+
+# Computer chooses an empty square based on learned probabilities from the qtable
+def computer_move():
+    global game_over
+    if "" not in board:
+        return
+    canon_state, to_canon, to_real = get_canonical(board)
+
+    # Build a list of learned scores for current board indices 0-8
+    scores = []
+    for idx in range(9):
+        canon_idx = to_canon[idx]
+        score = qtable.get((canon_state, canon_idx), 0.0)
+        scores.append(score)
+    print("Best move scores:", scores)
+
+    # Choose the position with the highest score
+    i = scores.index(max(scores))
+    # Keep choosing until an empty square is found
+    while board[i] != "":
+        scores[i] = -999.0
+        i = scores.index(max(scores))
+
+    make_move(i, "O")  # Computer move O
+    # Check for a winner
+    game_over = check_win()
+
+# Handle human mouse clicks
+def click_square(i):
+    global game_over
+    # if square is filled or game_over, exit
+    if game_over or board[i] != "":
+        return
+    # Human plays X
+    make_move(i, "X")
+    # Check for a winner
+    game_over = check_win()
+    if not game_over:
+       # Let the computer play
+       computer_move()
+
+# Display a move on the board
+def make_move(i, mark):
+    board[i] = mark  # save in board
+    square = squares[i]
+    if mark == "X": 
+        square.color("blue")
+    else:
+        square.color("green")
+    square.write(mark, align="center",
+                 font=("Arial", 18, "bold"))
+    square.hideturtle()
+
+SYMMETRIES = [ 
+    [0, 1, 2, 3, 4, 5, 6, 7, 8],  # Original
+    [2, 5, 8, 1, 4, 7, 0, 3, 6],  # Rotate 90
+    [8, 7, 6, 5, 4, 3, 2, 1, 0],  # Rotate 180
+    [6, 3, 0, 7, 4, 1, 8, 5,2],   # Rotate 270
+    [2,1 ,0 ,5 ,4 ,3 ,8 ,7 ,6 ],   # Flip Horizontal
+    [6 ,7 ,8 ,3 ,4 ,5 ,0 ,1 ,2 ],   # Flip Vertical
+    [0 ,3 ,6 ,1 ,4 ,7 ,2 ,5 ,8 ],   # Flip Main Diagonal
+    [8 ,5 ,2 ,7 ,4 ,1 ,6 ,3 ,0 ],   # Flip Anti-Diagonal
+]
+
+def get_canonical(current_board):
+    best_state = None
+    best_map = None
+
+    for sym_map in SYMMETRIES:
+        transformed = ""
+        for i in range(9):
+            spot = current_board[sym_map[i]]
+            if spot != "":
+                transformed = transformed + spot
+            else:
+                transformed = transformed + "-"
+                
+        if best_state is None or transformed &lt; best_state:
+            best_state = transformed
+            best_map = sym_map
+
+    reverse_map = [0] * 9
+    for canonical_idx in range(9):
+        real_idx = best_map[canonical_idx]
+        reverse_map[real_idx] = canonical_idx
+
+    return best_state, reverse_map, best_map
+
+# listen for mouse clicks    
+turtle.listen()
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):
+      code = self.getEditorText().replace(" ", "")
+      self.assertIn("random.randint(1,100)", code, "Use random.randint(1, 100) to test for 30% of the time in an if statement") 
+      self.assertIn("&lt;=30", code, "Check if your random number 1 to 100 is &lt;= 30 to test for 30% of the time in an if statement") 
+      self.assertIn("random.randint(0,8)", code, "Choose a random index from 0 to 8 for the computer move index")
+      self.assertIn("i=scores.index(max(scores))", code, "Use the best qtable scores to choose the index most of the time")
+
+myTests().main()
+        </tests>
+    </program>
+    </activity>
+
+    <p>With the Tic Tac Toe game, we experimented with both rule-based and data-driven AI approaches. Both 
+      solutions or even a hybrid solution work for this game. For some problems, one approach may work better 
+      than the other. Rule-based systems are better for problems with clear, well-defined rules and 
+      predictable outcomes. Probabilistic systems are better for problems with uncertainty where it is 
+      difficult to write rules.</p>
+
+      <p>In the early days of AI, chatbots that used natural languages like English were very difficult to 
+        program using rule-based AI. Human languages are inherently difficult because they are ambiguous and 
+        context-dependent. For example, speech recognition systems have a very hard time distinguishing these 
+        two sentences which sound alike: "Recognize speech!" and "Wreck a nice beach!". Only the context can 
+        disambiguate them. In written speech, a sentence like "Time flies like an arrow; fruit flies like a 
+        banana" is funny and surprising because the word "flies" can be a verb or a noun and the word "like" 
+        can be a preposition or a verb with different meanings. This is why it's amazing that recent chatbots 
+        can understand and generate human languages so well, after training on vast amounts of data. </p>
+      
+      <note>
+      <title>4.5.A.4</title>
+      <p>
+        Probabilistic algorithms are often used for problems where inputs are incomplete, variable,
+        or ambiguous and there is no single clear rule-based solution, such as recognizing objects
+        in images, interpreting speech, filtering spam, or generating text. Because these systems
+        make <term>best guess decisions</term>, programmers evaluate them by testing performance across many
+        examples and checking how often outputs are accurate, useful, and reliable for the intended context.
+      </p>
+    </note>
+    
+    <activity xml:id="compare-chatbots">
+      <statement>
+        <p>
+        Compare an old chatbot that uses a rule-based approach like <url href="https://rubberduckdebugging.com/cyberduck/">cyberduck</url> 
+        or <url href="https://www.cleverbot.com/">cleverbot</url>
+        with a modern chatbot that uses a data-driven machine-learning approach like <url href="https://gemini.google.com/">Gemini</url> or <url href="https://chatgpt.com/">ChatGPT</url>.
+        Ask both bots how to fix an infinite loop or another debugging issue in Python and compare their responses.
+        </p>
+        <ul>
+          <li>Which bot provides a better response?</li>
+          <li>Ask the bots the exact same question again. Are the bots deterministic (providing the exact same answer for the same input)?</li>
+          <li>Ask the bots whether they understand an ambiguous sentence like ""Time flies like an arrow; 
+            fruit flies like a banana".</li>
+          <li>Why do you think rule-based approaches for chatbots are less effective than data-driven approaches?</li>
+          <li>When ChatGPT first launched, it was not connected to the internet and could only answer 
+            questions from training data before 2021. Why do you think this made it less effective than 
+            current models?</li>
+        </ul>
+      </statement>
+      <response/>
+    </activity>
+
+    <p>Machine learning models are improving every day, but they are only as good as the data that they
+      are trained on. There is a saying "Garbage in, garbage out" in computer science, which means that
+      if the training data is poor quality, the model will produce poor quality results. For example,
+      if a model is trained on images of cats that are all sitting, it may not recognize a cat that is 
+      jumping or running.
+    </p>
 
     <note>
       <title>4.5.B.4</title>
@@ -115,6 +1192,187 @@
         bright, high-quality photos may perform poorly on blurry or low-light images.
       </p>
     </note>
+  
+
+<activity label="ai-incomplete-training-data-mcq">
+  <statement>
+    <p>
+      A smartphone uses face recognition to unlock its screen. The system works
+      well under normal lighting conditions but sometimes fails when the user
+      wears sunglasses or when the lighting is very poor.
+      Which of the following best explains this behavior?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>AI systems cannot process images that contain objects covering part of a face.</p>
+      </statement>
+      <feedback>
+        <p>
+          AI systems can be trained to recognize faces even when some features
+          are partially covered. However, their accuracy may decrease when
+          they encounter conditions that are not well represented in their
+          training data.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>The system's predictions may be affected by input conditions that differ from those represented in its training data.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Machine learning models learn patterns from training data.
+          If the training data does not adequately represent conditions such
+          as poor lighting or sunglasses, the model may have difficulty
+          recognizing faces in those situations.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The system must produce identical results regardless of the conditions in which an image is captured.</p>
+      </statement>
+      <feedback>
+        <p>
+          AI systems do not necessarily produce equally accurate results under
+          all input conditions. Changes in lighting, image quality, and objects
+          covering facial features can affect the system's predictions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The system is necessarily using a deterministic algorithm because it runs on a smartphone.</p>
+      </statement>
+      <feedback>
+        <p>
+          The type of device running an algorithm does not determine whether
+          the algorithm is deterministic or probabilistic. Smartphones can
+          run both rule-based systems and machine learning models.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
+<activity label="old-training-data-mcq">
+  <statement>
+    <p>
+      A company develops a machine learning model to predict whether customers
+      will cancel their subscriptions. The model is trained using historical
+      customer data.
+      After several years, the company changes its subscription plans and
+      pricing. The model's prediction accuracy decreases.
+      Which of the following is the most likely reason?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice correct="yes">
+      <statement>
+        <p>The model's training data may no longer accurately represent current customer behavior.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! Machine learning models learn patterns from their training
+          data. When conditions change, such as subscription plans and pricing,
+          historical patterns may no longer accurately represent current
+          customer behavior. The model may need updated training data to
+          improve its predictions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model has become deterministic because the subscription plans changed.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changes to subscription plans do not determine whether a model is
+          deterministic or probabilistic. The decrease in accuracy is more
+          likely related to changes in customer behavior that are not
+          represented in the original training data.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model can no longer process numerical data.</p>
+      </statement>
+      <feedback>
+        <p>
+          Changing subscription plans and pricing does not prevent a machine
+          learning model from processing numerical data. Instead, the model
+          may have difficulty making accurate predictions because the
+          relationships learned from historical data no longer reflect
+          current conditions.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>The model automatically adjusts its predictions whenever new subscription plans are introduced.</p>
+      </statement>
+      <feedback>
+        <p>
+          Machine learning models do not necessarily update themselves when
+          real-world conditions change. Unless a model is specifically designed
+          and configured to learn from new data, it generally continues to
+          rely on the patterns learned during training.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
+</subsection>
+<subsection xml:id="evaluating-AI-systems">
+    <title>Evaluating AI Systems</title>
+
+    <p>Rule-based deterministic systems are very predictable and can be easily evaluated. 
+      Each input will produce the same output, making it straightforward to test and verify the system's 
+      behavior. However, probabilistic data-model driven AI systems may not produce the same output for the 
+      same input since they use random numbers and probabilities to make decisions. 
+      Evaluating these systems is not straight-forward. 
+      Instead of comparing with an expected result, we must establish a set of success 
+      criteria that will accept different responses. 
+    </p>
+    <note>
+      <title>4.5.A.5</title>
+      <p>
+        Testing deterministic and probabilistic algorithms requires different approaches.
+        Deterministic algorithms can be checked with fixed expected outputs, while probabilistic
+        algorithms are evaluated by testing performance across many examples and checking whether
+        outputs meet success criteria for the intended context.
+      </p>
+    </note>
+  
+    <activity xml:id="compare-ai-systems">
+      <statement>
+        <p>Compare a rule-based deterministic AI system <url href="https://www.wolframalpha.com/">Wolfram 
+          Alpha</url> for math with a modern chatbot that uses a probabilistic data model like 
+        <url href="https://gemini.google.com/">Gemini</url> or <url href="https://chatgpt.com/">ChatGPT</url>.
+        Bots like ChatGPT were really bad at math at first, but they have improved a lot with more training 
+        data and better algorithms.
+        Ask both bots how to solve the equation "x + 4 = 2x + 1".
+        </p>
+        <ul>
+          <li>Which bot's answer do you prefer?</li>
+          <li>Ask the bots the exact same question again. Which bot is deterministic (providing the exact 
+            same answer for the same input)?</li>
+          <li>Which bot is easier to evaluate if it is giving the correct responses?</li>
+          <li>Which bot would you trust more in general to provide a correct answer for a math problem?</li>
+        </ul> 
+      </statement>
+      <response/>
+    </activity>
+
+    <p>As we have seen, some problems are better suited for rule-based systems, while others are more 
+      appropriate for AI models trained on data. Some recent AI systems use hybrid approaches, combining 
+      rule-based logic with machine learning techniques to leverage the strengths of both methods.</p>
 
     <note>
       <title>4.5.B.5</title>
@@ -124,6 +1382,122 @@
         whether people need a clear explanation of how the result was produced.
       </p>
     </note>
+
+<activity label="rule-based-vs-data-AI-mcq">
+  <statement>
+    <p>
+      A school wants to develop a system that automatically determines whether
+      a student has met graduation requirements. The requirements are clearly
+      defined and consist of a fixed set of rules about credits and required
+      courses. Errors in determining graduation eligibility could have serious consequences for students.
+      Which approach would most likely be appropriate?
+    </p>
+  </statement>
+  <choices randomize="yes">
+    <choice>
+      <statement>
+        <p>A machine learning model trained on historical graduation records.</p>
+      </statement>
+      <feedback>
+        <p>
+          Machine learning models identify patterns in training data to make
+          predictions. However, when requirements are clearly defined and
+          follow fixed rules, a machine learning model is unnecessary.
+          A rule-based system would be simpler and more predictable.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>A probabilistic algorithm that randomly selects whether students graduate.</p>
+      </statement>
+      <feedback>
+        <p>
+          A probabilistic algorithm makes decisions based on likelihoods or
+          probabilities. Graduation eligibility should be determined by
+          checking whether students satisfy specific requirements, not by
+          making random or probabilistic decisions.
+        </p>
+      </feedback>
+    </choice>
+    <choice correct="yes">
+      <statement>
+        <p>A rule-based system that checks whether each requirement has been satisfied.</p>
+      </statement>
+      <feedback>
+        <p>
+          Correct! A rule-based system is appropriate when the requirements
+          are clearly defined and can be evaluated using fixed conditions.
+          The system can check whether the student has earned enough credits
+          and completed all required courses. It is predictable and error-free if the
+          rules are implemented correctly.
+        </p>
+      </feedback>
+    </choice>
+    <choice>
+      <statement>
+        <p>A reinforcement learning system that learns graduation requirements through trial and error.</p>
+      </statement>
+      <feedback>
+        <p>
+          Reinforcement learning involves an agent learning through interactions
+          with an environment and receiving rewards or penalties. This approach
+          is unnecessary because the graduation requirements are already
+          established and do not need to be learned through trial and error.
+        </p>
+      </feedback>
+    </choice>
+  </choices>
+</activity>
+
+
+<activity label="matching-ai-approaches">
+  <statement>
+    <p>
+      Match each scenario with the AI approach that would be most appropriate.
+      Choose either a rule-based system or a data-driven AI system.
+    </p>
+  </statement>
+  <feedback>
+    <p>
+      A rule-based system is appropriate when the rules are well-defined and can be applied
+      consistently. A data-driven AI system is appropriate when the problem requires learning
+      from data to make predictions or decisions.
+    </p>
+  </feedback>
+  <cardsort>
+      <match>
+        <premise>
+          A school system checks whether students have earned enough credits
+          and completed all required courses to graduate.
+        </premise>
+         <premise>
+          Determining whether a password meets minimum requirements
+          for length and character types.
+        </premise>
+        <premise>
+          A bank application checks whether a withdrawal exceeds a fixed
+          daily withdrawal limit.
+        </premise>
+        <response>Rule-based system</response>
+      </match>
+      <match>
+        <premise>
+          A photo application identifies objects in photographs, such as
+          dogs, cars, and bicycles.
+        </premise>
+        <premise>
+          An online store recommends products based on customers' previous
+          purchases and reviews.
+        </premise>      
+        <premise>
+          A voice assistant interprets spoken questions and determines
+          what the user is asking.
+        </premise>
+        <response>Data model driven AI system</response>
+      </match>
+    </cardsort>
+</activity>
 
     <note>
       <title>4.5.B.6</title>
@@ -136,7 +1510,219 @@
         or the model itself.
       </p>
     </note>
+
+
+<activity label="matching-ai-advantages-disadvantages">
+  <statement>
+    <p>
+      Match each advantage or disadvantage with the AI approach it best describes.
+    </p>
+  </statement>
+  <feedback>
+    <p>
+      A rule-based system is characterized by its reliance on explicitly defined rules, making it easier to 
+      explain decisions. A data-driven AI system, on the other hand, learns from data and can recognize 
+      complex patterns, but may be harder to explain.
+    </p>
+  </feedback>
+    <cardsort>
+      <match>
+     
+        <premise>
+          Can be predictable and consistent when the same rules and inputs
+          are used.
+        </premise>
+        <premise>
+           Requires developers to anticipate possible situations and
+          explicitly define the rules.
+        </premise>
+  
+        <response>Rule-based AI systems</response>
+      </match>
+
+      <match>
+        <premise>
+          Can recognize complex patterns in images, speech, and other
+          types of data.
+        </premise>
+        <premise>
+          Performance depends heavily on the quality and representativeness
+          of its training data.
+        </premise>
+         <premise>
+          May be difficult to explain exactly why a particular prediction
+          was produced.
+        </premise>
+      
+        <response>Data model driven AI systems</response>
+      </match>
+     
+  </cardsort>
+  </activity>
+
   </subsection>
+
+  <subsection xml:id="expert-system-project">
+    <title>Coding Challenge: Expert System</title>
+
+    <idx><h>coding challenge</h><h>expert system</h></idx>
+    <idx><h>projects</h><h>expert system</h></idx>
+
+    <p>
+      In this project, you will create an expert system that uses a rule-based approach to make
+      decisions or provide recommendations. You will define a set of rules based on expert knowledge
+      in a specific domain and implement them in a program that can interact with users to gather
+      information and provide outputs based on the rules.
+    </p>
+
+    <p>The following code is a simple expert system that recommends pets depending on your activity level and 
+      your housing space. It has 3 parallel lists to represent a knowledge base about pets and what they require. Try running the program to try it out. </p>
+
+       <image source="_static/Unit4images/pets.png" alt="Four pets" width="80%" />
+
+      <p>Then, design your own expert system in a domain of your choice. For example, you could
+        design an expert system that recommends different video games, movies, musical artists, books, or
+        vacation destinations, or diagnose computer problems, diseases, plant ailments, etc.
+        Be creative!   
+      </p>
+
+   <activity label="coding-challenge-expert-system">
+      <title>Coding Challenge: Expert System</title>
+      <statement>
+        <p>Change the program below to your own chosen domain (e.g., video game, movie, vacation 
+          recommendations, disease diagnosis, etc.) Make sure you have at least 4 parallel lists 
+          of at least 5 elements in the knowledge base and at least 3 questions to ask the user. In the <c>expert</c> function, change the parameters of the function to the 3 answers and change the if statements
+          to check for matches with the parallel lists. Finally, change the output to recommend the best option based on the user's answers. 
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+# EXPERT SYSTEM: Pet Advisor
+
+# KNOWLEDGE BASE
+# Each position in the lists describes the same pet.
+pets = ["cat", "dog", "rabbit", "fish" ]
+activity_levels = ["low", "high", "low", "low"]                  
+living_spaces = ["all", "house", "all", "all" ]
+
+
+# EXPERT SYSTEM
+# This procedure compares user preferences with
+# the characteristics of each pet.
+def expert(activity, space):
+    recommendations = []
+
+    # Examine each pet in the knowledge base
+    for i in range(len(pets)):
+        score = 0
+
+        # Check whether the pet matches the user's activity level
+        if activity == activity_levels[i]:
+            score += 1
+
+        # Check whether the pet matches the user's living space
+        if space == living_spaces[i] or living_spaces[i] == "all":
+            score += 1
+
+        # If both characteristics match, recommend the pet
+        if score == 2:
+            recommendations.append(pets[i])
+
+    return recommendations
+
+
+# MAIN PROGRAM
+print("      PET EXPERT SYSTEM")
+print("Let's find a pet that might be right for you!")
+
+# Collect information from the user
+activity = input("What is your activity level (low/high)? ").lower()
+space = input("Do you live in an apartment or a house (apt/house)? ").lower()
+
+# Run the expert system
+results = expert(activity, space)
+
+# Display the recommendations
+print("YOUR RESULTS:")
+if len(results) &gt; 0:
+    print("Based on your answers, consider these pets:")
+    for pet in results:
+        print("- " + pet)
+else:
+    print("Sorry! I couldn't find a matching pet.")
+
+print("Thanks for using the Pet Expert System!")
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):     
+      code = self.getEditorText().replace(" ", "")
+      self.assertNotIn("pets=[\"cat\"", code, "Change the pets lists to your own domain.") 
+      count = code.replace("[]","").count("=[")
+      self.assertLessEqual(4, count, "There should be at least 4 lists.")
+      threeParams = False
+      for line in code.splitlines():
+        if line.startswith("defexpert(") and line.count(",") == 2:
+           threeParams = True
+           break
+      self.assertTrue(threeParams, "The expert() function should have 3 parameters for the user's answers.")     
+      count = code.count("if")
+      self.assertLessEqual(5, count, "There should be at least 5 if statements.")
+
+myTests().main()
+      </tests>
+      </program>
+      </activity>
+
+       <activity label="frq_list_expert_system">
+            <title>Data Abstraction Reflection</title>
+      <statement>
+        <p>Consider the list(s) used in your program above. 
+        What are the advantages of using the list(s) to store and manage data in 
+        your program?
+       Suppose lists were not included in your program. Describe how you 
+       would need to adjust the code so that it has the same behavior. If it is not possible to have the same behavior without the use of lists, explain why.
+         </p>
+      </statement>
+      <response/>
+    </activity>
+
+      <activity label="frq_procedure_expert_system">
+            <title>Procedural Abstraction Reflection</title>
+      <statement>
+        <p>Consider the <c>expert()</c> function that you wrote above. 
+          In order to test your program, write a procedure call with specific arguments
+          that your procedure will accept that will produce a correct 
+          response. Explain the response. Write another procedure call with 
+          specific arguments that your procedure will accept but will 
+          cause your procedure to behave incorrectly. Explain 
+          why the incorrect behavior occurs as a result of this call. Is
+          the error in the iteration (loop) or selection statements? If it 
+          is not possible for a call with accepted arguments to cause your 
+          procedure to behave incorrectly, explain why this is the case for 
+          your procedure.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+
+
+     <activity label="frq_testing_expert_system">
+            <title>Testing Reflection</title>
+      <statement>
+        <p>Describe how you tested your program to make sure that it produces
+          the correct responses. 
+        Describe a modification to your selection statements that would 
+        cause a logic error. Describe how testing would help you identify 
+        this logic error.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+    
+    </subsection>
 
   <subsection xml:id="LOs-4-5">
     <title>Learning Objectives Review</title>
@@ -158,5 +1744,46 @@
 
   <subsection xml:id="vocab-4-5">
    <title>Vocabulary Review</title>
+
+   <activity label="vocab-ai-algs">
+      <statement>
+        <p>
+          Review the vocabulary in this lesson. Drag the vocabulary term from the left and drop it
+          on its correct definition on the right.
+          Click the "Check Me" button to see if you are correct.
+        </p>
+      </statement>
+
+      <feedback>
+        <p>Find the words in the lesson above and try again.</p>
+      </feedback>
+
+      <cardsort>
+        <match>
+          <premise>rule-based systems</premise>
+          <response>uses a fixed set of rules created by programmers</response>
+        </match>
+        <match>
+          <premise>data-driven AI systems</premise>
+          <response>uses data to train models and make predictions</response>
+        </match>
+        <match>
+          <premise>deterministic algorithm</premise>
+          <response>produces the same output every time it is given the same input</response>
+        </match>
+        <match>
+          <premise>probabilistic algorithm</premise>
+          <response>makes decisions based on likelihoods rather than fixed rules</response>
+        </match>
+        <match>
+          <premise>confidence score</premise>
+          <response>number that represents the level of certainty in a decision</response>
+        </match>
+        <match>
+          <premise>decision threshold</premise>
+          <response>the minimum confidence score required to make a decision</response>
+        </match>
+      </cardsort>
+      </activity>
   </subsection>
 </section>
