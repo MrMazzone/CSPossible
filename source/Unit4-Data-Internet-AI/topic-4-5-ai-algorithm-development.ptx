@@ -376,7 +376,7 @@ myTests().main()
       </statement>
       <feedback>
         <p>
-          Position 7 is available, but the computer checks positions
+          Position 7 is available, and would lead to a win, but the computer checks positions
           in order and will select position 2 first.
         </p>
       </feedback>
@@ -398,11 +398,11 @@ myTests().main()
     </choice>
     <choice>
       <statement>
-        <p>The middle-right square (position 5).</p>
+        <p>The middle-left square (position 3).</p>
       </statement>
       <feedback>
         <p>
-          Position 5 is available, but position 2 is also available
+          Position 3 is available, and would block the other player's win, but position 2 is also available
           and comes earlier when checking squares in order.
         </p>
       </feedback>
@@ -874,6 +874,8 @@ qtable = {
 }
       </pre>
     
+      <image source="_static/Unit4images/reinforcement-learning.webp" alt="reinforcement learning agent actions environment rewards" width="75%" />
+
       <activity label="tic-tac-toe-reinforcement-learning">
         <title>Reinforcement Learning Demo</title>
         <statement>
@@ -1584,7 +1586,8 @@ myTests().main()
    <activity label="coding-challenge-expert-system">
       <title>Coding Challenge: Expert System</title>
       <statement>
-        <p>Change the program below to your own chosen domain. Make sure you have at least 4 parallel lists 
+        <p>Change the program below to your own chosen domain (e.g., video game, movie, vacation 
+          recommendations, disease diagnosis, etc.) Make sure you have at least 4 parallel lists 
           of at least 5 elements in the knowledge base and at least 3 questions to ask the user. In the <c>expert</c> function, change the parameters of the function to the 3 answers and change the if statements
           to check for matches with the parallel lists. Finally, change the output to recommend the best option based on the user's answers. 
         </p>
