@@ -30,7 +30,7 @@
      data and make predictions or decisions, without built-in explicit rules. Vast amounts of data on the internet and advances in computing power have enabled the development of generative AI systems like ChatGPT, which was released in 2022 and is moving toward AGI (Artificial General Intelligence). These systems can perform a wide range of tasks, but they are not always predictable and can make mistakes.
    </p>
    
-    <image source="_static/Unit4images/ai.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="80%" />
+    <image source="_static/Unit4images/AI.png" alt="Comparing Rule-Based and Data-Trained AI Systems" width="80%" />
 
      <p>
      In this topic, we will compare rule-based AI systems and data-trained AI models to understand their strengths 
@@ -267,7 +267,7 @@ def check_win():
 
 
     
-    if board.count("") == 0:
+    if not game_over and board.count("") == 0:
         print("It's a tie!")
         game_over = True
     if game_over:
@@ -726,7 +726,7 @@ def check_win():
     
     # You can copy your check_win() function from the previous activity to check for a winner
     
-    if board.count("") == 0:
+    if not game_over and board.count("") == 0:
         print("It's a tie!")
         game_over = True
     if game_over:
