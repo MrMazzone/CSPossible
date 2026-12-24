@@ -188,6 +188,8 @@
 
     <p>Let's create our own rule-based AI for Tic Tac Toe.</p>
 
+    <idx>tic tac toe project</idx>
+
     <activity label="tic-tac-toe-rule-based">
       <title>Tic Tac Toe</title>
       <statement>
@@ -316,6 +318,8 @@ myTests().main()
         </tests>
     </program>
     </activity>
+
+    <idx>deterministic algorithm</idx>
 
     <p>The tic-tac-toe AI above is a simple example of a rule-based system. It follows a set of rules to make 
       its moves, but it does not learn from experience or adapt to new situations. This is also
@@ -501,6 +505,10 @@ myTests().main()
 <subsection xml:id="probabilistic">
     <title>Probabilistic Data-Driven AI</title>
  
+    <idx>probabilistic algorithm</idx>
+    <idx><h>AI</h><h>data-driven</h></idx>
+    <idx><h>AI</h><h>model-driven</h></idx>
+
      <p>Most of the code we have written so far is deterministic, in that the same input will always produce 
       the same output. But games are often more fun if they have some element of unpredictability which
       can be added with random moves. <term>Probabilistic algorithms</term> make decisions based on
@@ -523,6 +531,8 @@ myTests().main()
       </p>
     </note>
 
+<idx>confidence score</idx>
+<idx>decision threshold</idx>
 
     <note>
       <title>4.5.A.3</title>
@@ -843,6 +853,8 @@ myTests().main()
     </choice>
   </choices>
 </activity>
+
+<idx><h>AI</h><h>reinforcement learning</h></idx>
 
     <p><term>Reinforcement Learning (RL)</term> is a type of machine learning where an agent learns to make
      decisions by interacting with an environment and receiving rewards or penalties for its actions, for 
