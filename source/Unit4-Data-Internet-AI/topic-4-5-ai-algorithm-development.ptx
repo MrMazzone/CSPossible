@@ -859,8 +859,10 @@ myTests().main()
     <p><term>Reinforcement Learning (RL)</term> is a type of machine learning where an agent learns to make
      decisions by interacting with an environment and receiving rewards or penalties for its actions, for 
     example winning or losing a game. In Tic Tac Toe, we can run a learning algorithm where the 
-    AI agent plays thousands of games against itself to build a table or dictionary of optimal moves given a certain board. It will look something like this, where if it sees a board with a certain configuration 
-    like "--XX-XOO" and it's O's turn, choosing square 0 has a higher probability of wining at 0.865.
+    AI agent plays thousands of games against itself to build a table or dictionary of optimal moves given a 
+    certain board. It will look something like this, where if it sees a board with a certain configuration 
+    like "--XX-XOO" and it's O's turn, choosing square 0 at 0.865 positive value has a higher likelihood of 
+    leading to a win. 
     </p>
     <pre>
 qtable = {
@@ -884,7 +886,7 @@ qtable = {
     <ol>
       <li>Click on "Show Q-Values" under "New Game" to see the learned probabilities in each square. They will be 0.0 before training. Click on "New Game" and play a game with the untrained AI which does random moves. Was it easy to win?</li>
       <li>Now click on "Train 1K" to train the AI to play 1,000 games against itself. Click on "New Game". 
-        Now, you'll see probabilities (q-values) for each square. Which square has the highest probability of 
+        Now, you'll see probabilities (q-values) for each square. Which square has the highest likelihood of 
         winning according to its q-value? Play a game to see if the AI has improved. Was it harder to win?  
       </li>
       <li>Click "Train 10K" to train the AI to play 10,000 games against itself. Click on "New Game" and play 
@@ -919,7 +921,7 @@ qtable = {
           mode to make it more fun for the player. In computer_move(), the computer chooses the position with the highest 
           score in the qtable. Change the code so that the computer occasionally makes mistakes 30% of the 
           time and chooses a random board position from 0 to 8 instead of using the qtable. You will need to 
-          check if <c>random.randint(0, 10)</c> is less than 3 to do 30% of the time, and you 
+          check if <c>random.randint(1, 100)</c> is less than or equal to 30 to do 30% of the time, and you 
           will need <c>random.randint(0, 8)</c> to choose a random board position 0 to 8. You should use the qtable the rest of the time. Test your code and see if it is easier to win.         
         </p>
       </statement>
@@ -1114,10 +1116,11 @@ from unittest.gui import TestCaseGui
 
 class myTests(TestCaseGui):
   def testOne(self):
-      self.assertIn("random.randint(0,10)", self.getEditorText().replace(" ", ""), "Use random.randint(0, 10) to test for 30% of the time in an if statement") 
-      self.assertIn("&lt;3", self.getEditorText().replace(" ", ""), "Check if your random number 0 to 10 is &lt; 3 to test for 30% of the time in an if statement") 
-      self.assertIn("random.randint(0,8)", self.getEditorText().replace(" ", ""), "Choose a random index from 0 to 8 for the computer move index")
-      self.assertIn("i=scores.index(max(scores))", self.getEditorText().replace(" ", ""), "Use the best qtable scores to choose the index most of the time")
+      code = self.getEditorText().replace(" ", "")
+      self.assertIn("random.randint(1,100)", code, "Use random.randint(1, 100) to test for 30% of the time in an if statement") 
+      self.assertIn("&lt;=30", code, "Check if your random number 1 to 100 is &lt;= 30 to test for 30% of the time in an if statement") 
+      self.assertIn("random.randint(0,8)", code, "Choose a random index from 0 to 8 for the computer move index")
+      self.assertIn("i=scores.index(max(scores))", code, "Use the best qtable scores to choose the index most of the time")
 
 myTests().main()
         </tests>
@@ -1164,7 +1167,7 @@ myTests().main()
           <li>Ask the bots whether they understand an ambiguous sentence like ""Time flies like an arrow; 
             fruit flies like a banana".</li>
           <li>Why do you think rule-based approaches for chatbots are less effective than data-driven approaches?</li>
-          <li>When ChatGPT first launced, it was not connected to the internet and could only answer 
+          <li>When ChatGPT first launched, it was not connected to the internet and could only answer 
             questions from training data before 2021. Why do you think this made it less effective than 
             current models?</li>
         </ul>
@@ -1690,10 +1693,10 @@ myTests().main()
             <title>Procedural Abstraction Reflection</title>
       <statement>
         <p>Consider the <c>expert()</c> function that you wrote above. 
-          In order to test your program, write a procedure call with specific argument
-          (s) that your procedure will accept that will produce a correct 
+          In order to test your program, write a procedure call with specific arguments
+          that your procedure will accept that will produce a correct 
           response. Explain the response. Write another procedure call with 
-          specific arguments(s) that your procedure will accept but will 
+          specific arguments that your procedure will accept but will 
           cause your procedure to behave incorrectly. Explain 
           why the incorrect behavior occurs as a result of this call. Is
           the error in the iteration (loop) or selection statements? If it 
@@ -1758,7 +1761,7 @@ myTests().main()
       <cardsort>
         <match>
           <premise>rule-based systems</premise>
-          <response>uses a fixed-set of rules created by programmers</response>
+          <response>uses a fixed set of rules created by programmers</response>
         </match>
         <match>
           <premise>data-driven AI systems</premise>
