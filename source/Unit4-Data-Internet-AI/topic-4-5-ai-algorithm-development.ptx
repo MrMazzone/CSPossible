@@ -423,8 +423,10 @@ myTests().main()
       Tac Toe because the number of possible moves is small. Implementing minimax for tic tac toe could be a 
       great AP Create AI project! 
       Games like Go or like chess or Go are much harder because they have a much 
-      larger number of possible moves. In these games, the computer can only explore a limited number of moves because a full search would be too slow, and 
-      must use heuristics or <term>best guesses</term> to evaluate which moves are likely to lead to a win.
+      larger number of possible moves. In these games, the computer can only explore a limited number of 
+      moves because a full search would be too slow, and 
+      must use heuristics or <term>best guesses</term> (that are most likely 
+      to be correct) to evaluate which moves are likely to lead to a win.
     </p>
     <p>Try the following <url href="https://minimax-visualizer.vercel.app/">Tic Tac Toe Minimax visualizer</url>
     Slide the speed bar to the right, and make 2 moves to then see the AI explore all possible moves. 
@@ -1333,15 +1335,16 @@ myTests().main()
   
     <activity xml:id="compare-ai-systems">
       <statement>
-        <p>Compare a rule-based deterministic AI system <a href="https://www.wolframalpha.com/">Wolfram 
-          Alpha</a> for math with a modern chatbot that uses a probabilistic data model like 
+        <p>Compare a rule-based deterministic AI system <url href="https://www.wolframalpha.com/">Wolfram 
+          Alpha</url> for math with a modern chatbot that uses a probabilistic data model like 
         <url href="https://gemini.google.com/">Gemini</url> or <url href="https://chatgpt.com/">ChatGPT</url>.
         Bots like ChatGPT were really bad at math at first, but they have improved a lot with more training 
         data and better algorithms.
         Ask both bots how to solve the equation "x + 4 = 2x + 1".
+        </p>
         <ul>
           <li>Which bot's answer do you prefer?</li>
-          <li>Ask the bots the exact same question again. Are the bots deterministic (providing the exact 
+          <li>Ask the bots the exact same question again. Which bot is deterministic (providing the exact 
             same answer for the same input)?</li>
           <li>Which bot is easier to evaluate if it is giving the correct responses?</li>
           <li>Which bot would you trust more in general to provide a correct answer for a math problem?</li>
@@ -1349,7 +1352,7 @@ myTests().main()
       </statement>
       <response/>
     </activity>
-    
+
     <p>As we have seen, some problems are better suited for rule-based systems, while others are more 
       appropriate for AI models trained on data. Some recent AI systems use hybrid approaches, combining 
       rule-based logic with machine learning techniques to leverage the strengths of both methods.</p>
@@ -1543,7 +1546,10 @@ myTests().main()
   </subsection>
 
   <subsection xml:id="expert-system-project">
-    <title>Expert System Project</title>
+    <title>Coding Challenge: Expert System</title>
+
+    <idx><h>coding challenge</h><h>expert system</h></idx>
+    <idx><h>projects</h><h>expert system</h></idx>
 
     <p>
       In this project, you will create an expert system that uses a rule-based approach to make
@@ -1552,6 +1558,152 @@ myTests().main()
       information and provide outputs based on the rules.
     </p>
 
+    <p>The following code is a simple expert system that recommends pets depending on your activity level and 
+      your housing space. It has 3 parallel lists to represent a knowledge base about pets and what they require. Try running the program to try it out. </p>
+
+       <image source="_static/Unit4images/pets.png" alt="Four pets" width="80%" />
+
+      <p>Then, design your own expert system in a domain of your choice. For example, you could
+        design an expert system that recommends different video games, movies, musical artists, books, or
+        vacation destinations, or diagnose computer problems, diseases, plant ailments, etc.
+        Be creative!   
+      </p>
+
+   <activity label="coding-challenge-expert-system">
+      <title>Coding Challenge: Expert System</title>
+      <statement>
+        <p>Change the program below to your own chosen domain. Make sure you have at least 4 parallel lists 
+          of at least 5 elements in the knowledge base and at least 3 questions to ask the user. In the <c>expert</c> function, change the parameters of the function to the 3 answers and change the if statements
+          to check for matches with the parallel lists. Finally, change the output to recommend the best option based on the user's answers. 
+        </p>
+      </statement>
+      <program interactive="activecode" language="python">
+      <code>
+# EXPERT SYSTEM: Pet Advisor
+
+# KNOWLEDGE BASE
+# Each position in the lists describes the same pet.
+pets = ["cat", "dog", "rabbit", "fish" ]
+activity_levels = ["low", "high", "low", "low"]                  
+living_spaces = ["all", "house", "all", "all" ]
+
+
+# EXPERT SYSTEM
+# This procedure compares user preferences with
+# the characteristics of each pet.
+def expert(activity, space):
+    recommendations = []
+
+    # Examine each pet in the knowledge base
+    for i in range(len(pets)):
+        score = 0
+
+        # Check whether the pet matches the user's activity level
+        if activity == activity_levels[i]:
+            score += 1
+
+        # Check whether the pet matches the user's living space
+        if space == living_spaces[i] or living_spaces[i] == "all":
+            score += 1
+
+        # If both characteristics match, recommend the pet
+        if score == 2:
+            recommendations.append(pets[i])
+
+    return recommendations
+
+
+# MAIN PROGRAM
+print("      PET EXPERT SYSTEM")
+print("Let's find a pet that might be right for you!")
+
+# Collect information from the user
+activity = input("What is your activity level (low/high)? ").lower()
+space = input("Do you live in an apartment or a house (apt/house)? ").lower()
+
+# Run the expert system
+results = expert(activity, space)
+
+# Display the recommendations
+print("YOUR RESULTS:")
+if len(results) &gt; 0:
+    print("Based on your answers, consider these pets:")
+    for pet in results:
+        print("- " + pet)
+else:
+    print("Sorry! I couldn't find a matching pet.")
+
+print("Thanks for using the Pet Expert System!")
+      </code>
+      <tests>
+from unittest.gui import TestCaseGui
+
+class myTests(TestCaseGui):
+  def testOne(self):     
+      code = self.getEditorText().replace(" ", "")
+      self.assertNotIn("pets=[\"cat\"", code, "Change the pets lists to your own domain.") 
+      count = code.replace("[]","").count("=[")
+      self.assertLessEqual(4, count, "There should be at least 4 lists.")
+      threeParams = False
+      for line in code.splitlines():
+        if line.startswith("defexpert(") and line.count(",") == 2:
+           threeParams = True
+           break
+      self.assertTrue(threeParams, "The expert() function should have 3 parameters for the user's answers.")     
+      count = code.count("if")
+      self.assertLessEqual(5, count, "There should be at least 5 if statements.")
+
+myTests().main()
+      </tests>
+      </program>
+      </activity>
+
+       <activity label="frq_list_expert_system">
+            <title>Data Abstraction Reflection</title>
+      <statement>
+        <p>Consider the list(s) used in your program above. 
+        What are the advantages of using the list(s) to store and manage data in 
+        your program?
+       Suppose lists were not included in your program. Describe how you 
+       would need to adjust the code so that it has the same behavior. If it is not possible to have the same behavior without the use of lists, explain why.
+         </p>
+      </statement>
+      <response/>
+    </activity>
+
+      <activity label="frq_procedure_expert_system">
+            <title>Procedural Abstraction Reflection</title>
+      <statement>
+        <p>Consider the <c>expert()</c> function that you wrote above. 
+          In order to test your program, write a procedure call with specific argument
+          (s) that your procedure will accept that will produce a correct 
+          response. Explain the response. Write another procedure call with 
+          specific arguments(s) that your procedure will accept but will 
+          cause your procedure to behave incorrectly. Explain 
+          why the incorrect behavior occurs as a result of this call. Is
+          the error in the iteration (loop) or selection statements? If it 
+          is not possible for a call with accepted arguments to cause your 
+          procedure to behave incorrectly, explain why this is the case for 
+          your procedure.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+
+
+     <activity label="frq_testing_expert_system">
+            <title>Testing Reflection</title>
+      <statement>
+        <p>Describe how you tested your program to make sure that it produces
+          the correct responses. 
+        Describe a modification to your selection statements that would 
+        cause a logic error. Describe how testing would help you identify 
+        this logic error.
+        </p>
+      </statement>
+      <response/>
+    </activity>
+    
     </subsection>
 
   <subsection xml:id="LOs-4-5">
@@ -1575,6 +1727,45 @@ myTests().main()
   <subsection xml:id="vocab-4-5">
    <title>Vocabulary Review</title>
 
+   <activity label="vocab-ai-algs">
+      <statement>
+        <p>
+          Review the vocabulary in this lesson. Drag the vocabulary term from the left and drop it
+          on its correct definition on the right.
+          Click the "Check Me" button to see if you are correct.
+        </p>
+      </statement>
 
+      <feedback>
+        <p>Find the words in the lesson above and try again.</p>
+      </feedback>
+
+      <cardsort>
+        <match>
+          <premise>rule-based systems</premise>
+          <response>uses a fixed-set of rules created by programmers</response>
+        </match>
+        <match>
+          <premise>data-driven AI systems</premise>
+          <response>uses data to train models and make predictions</response>
+        </match>
+        <match>
+          <premise>deterministic algorithm</premise>
+          <response>produces the same output every time it is given the same input</response>
+        </match>
+        <match>
+          <premise>probabilistic algorithm</premise>
+          <response>makes decisions based on likelihoods rather than fixed rules</response>
+        </match>
+        <match>
+          <premise>confidence score</premise>
+          <response>number that represents the level of certainty in a decision</response>
+        </match>
+        <match>
+          <premise>decision threshold</premise>
+          <response>the minimum confidence score required to make a decision</response>
+        </match>
+      </cardsort>
+      </activity>
   </subsection>
 </section>
