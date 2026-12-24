@@ -267,7 +267,7 @@ def check_win():
 
 
     
-    if board.count("") == 0:
+    if not game_over and board.count("") == 0:
         print("It's a tie!")
         game_over = True
     if game_over:
@@ -726,7 +726,7 @@ def check_win():
     
     # You can copy your check_win() function from the previous activity to check for a winner
     
-    if board.count("") == 0:
+    if not game_over and board.count("") == 0:
         print("It's a tie!")
         game_over = True
     if game_over:
